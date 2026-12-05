@@ -1,0 +1,40 @@
+# Raw & licensed datasets (NEVER commit IEMOCAP under USC SAIL license!)
+data/raw/
+data/processed/
+*.tar.gz
+*.tgz
+*.zip
+*.wav
+*.avi
+*.mp4
+*.csd
+*.h5
+*.hdf5
+*.pkl
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Per-utterance predictions carry IEMOCAP labels (licensed); summaries and fold metrics are kept
+results/**/predictions.csv
+
+# Python environments & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Logs & temporary files
+logs/
+*.log
+.DS_Store
+Thumbs.db
+~$*.docx

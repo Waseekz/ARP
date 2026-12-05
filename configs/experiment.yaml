@@ -1,0 +1,95 @@
+# Master Experiment Configuration — Telehealth-Robust MER
+
+seed: 42
+seeds_multi_run: [42, 123, 2026]
+
+datasets:
+  fer2013:
+    num_classes: 7
+    classes: ["angry", "disgust", "fear", "happy", "sad", "surprise", "neutral"]
+    image_size: 224
+    splits:
+      train: "Training"
+      val: "PublicTest"
+      test: "PrivateTest"
+
+  iemocap:
+    num_classes: 4
+    classes: ["neutral", "happy", "angry", "sad"]
+    # Standard 4-class benchmark mapping (excited merged into happy; others & xxx excluded)
+    label_map:
+      neu: "neutral"
+      hap: "happy"
+      exc: "happy"
+      ang: "angry"
+      sad: "sad"
+      fru: null
+      sur: null
+      fea: null
+      dis: null
+      oth: null
+      xxx: null
+    sessions: [1, 2, 3, 4, 5]
+    sample_rate: 16000
+    video_fps_sample: 2.0        # Sample 2 frames per second per utterance (max 16 frames)
+    max_video_frames: 16
+    max_audio_seconds: 10.0
+
+  cmu_mosei:
+    emotions: ["happy", "sad", "angry", "surprised", "disgusted", "fearful"]
+    sentiment_threshold: 0.0     # Binary sentiment: > 0 positive, < 0 negative (exclude 0 for Acc2-non0)
+    emotion_threshold: 0.0       # Presence threshold (> 0 present) for 6-emotion multi-label
+
+  cmu_mosi:
+    role: "cross_dataset_sentiment_test"
+    sentiment_threshold: 0.0
+
+models:
+  facial_encoder:
+    backbone: "resnet50"         # Alternatives: efficientnet_b0
+    embed_dim: 256
+    pretrained: true
+  vocal_encoder:
+    primary: "facebook/wav2vec2-base"   # Alternatives: facebook/hubert-base-ls960
+    baseline_handcrafted: "librosa_mfcc_spectral"
+    embed_dim: 256
+  fusion:
+    hidden_dim: 256
+    num_heads: 4
+    num_layers: 2
+    dropout: 0.3
+    variants:
+      - "early"
+      - "late"
+      - "mult_gate"              # Cross-Modal Attention + Modality Attention Gate (clean-trained)
+      - "qa_mult"                # Quality-Aware Cross-Modal Attention (signal-quality gated + modality dropout)
+
+degradation_protocol:
+  # Applied ONLY at test time (Table 3.7)
+  video:
+    low_resolution:
+      levels: [480, 360, 240]           # Target downscale height (px) before resize back
+    poor_lighting:
+      gamma_levels: [1.8, 2.8, 4.2]     # Mild -> Moderate -> Severe darkening
+      brightness_scale: [0.65, 0.40, 0.20]
+    video_compression:
+      jpeg_quality: [50, 25, 10]
+    frame_loss:
+      drop_rate: [0.10, 0.25, 0.50]
+  audio:
+    background_noise:
+      snr_db: [20, 10, 0]
+    narrowband_codec:
+      # Level 1: 8kHz narrowband; Level 2: 4kHz telephone; Level 3: 3.4kHz + 8-bit mu-law quantization
+      levels: ["narrowband_8k", "telephone_4k", "low_bitrate_mulaw"]
+    audio_packet_loss:
+      drop_rate: [0.05, 0.15, 0.30]
+      packet_ms: 40
+  missing_modality:
+    modes: ["face_missing", "voice_missing"]
+
+evaluation:
+  metrics: ["wa", "ua", "macro_f1", "weighted_f1"]
+  bootstrap_resamples: 2000
+  alpha: 0.05
+  fairness_attribute: "speaker_gender"

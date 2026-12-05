@@ -1,0 +1,21 @@
+# Dataset and output paths.
+# Override any path with environment variables (e.g., MER_IEMOCAP_DIR) or edit directly.
+# Supports both local Windows paths and Google Colab (/content/drive/MyDrive/...)
+
+local:
+  data_root: "data"
+  iemocap_dir: "data/raw/IEMOCAP_full_release"
+  fer2013_dir: "data/raw/fer2013"
+  cmu_mosei_dir: "data/raw/cmu_mosei"
+  cmu_mosi_dir: "data/raw/cmu_mosi"
+  processed_dir: "data/processed"
+  results_dir: "results"
+
+colab:
+  data_root: "/content/drive/MyDrive/Research_Project/data"
+  iemocap_dir: "/content/drive/MyDrive/Research_Project/data/raw/IEMOCAP_full_release"
+  fer2013_dir: "/content/drive/MyDrive/Research_Project/data/raw/fer2013"
+  cmu_mosei_dir: "/content/drive/MyDrive/Research_Project/data/raw/cmu_mosei"
+  cmu_mosi_dir: "/content/drive/MyDrive/Research_Project/data/raw/cmu_mosi"
+  processed_dir: "/content/drive/MyDrive/Research_Project/data/processed"
+  results_dir: "/content/drive/MyDrive/Research_Project/results"

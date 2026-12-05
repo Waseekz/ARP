@@ -1,0 +1,45 @@
+# Core ML & Scientific Computing (Python 3.12+ / Google Colab compatible)
+numpy>=1.26.0
+pandas>=2.1.0
+scipy>=1.11.0
+scikit-learn>=1.4.0
+statsmodels>=0.14.0
+pyyaml>=6.0.1
+tqdm>=4.66.0
+
+# Deep Learning (install CUDA build on Colab/GPU machines, CPU build locally)
+# Local GPU (RTX 4050): pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+torch>=2.2.0
+torchvision>=0.17.0
+torchaudio>=2.2.0
+transformers>=4.40.0
+timm>=0.9.16
+
+# Vision & Audio Processing
+opencv-python>=4.9.0
+Pillow>=10.2.0
+librosa>=0.10.2
+soundfile>=0.12.1
+# facenet-pytorch (MTCNN) pins an old torch: install it separately with
+#   pip install facenet-pytorch --no-deps
+# facenet-pytorch>=2.6.0
+h5py>=3.10.0
+huggingface_hub>=0.23.0
+
+# Acoustic baseline features (eGeMAPS)
+opensmile>=2.5.0
+
+# Visualisation
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# Tooling: notebooks, dataset download, tests
+ipykernel>=6.29.0
+kaggle>=1.6.0
+pytest>=8.0.0
+
+# Prototype Backend (Phase 5)
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+websockets>=12.0
+python-multipart>=0.0.9
