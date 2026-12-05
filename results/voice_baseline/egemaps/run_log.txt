@@ -1,0 +1,24 @@
+
+==============================================================================
+IEMOCAP 4-class LOSO baseline: egemaps (openSMILE eGeMAPSv02 functionals (88))
+started 2026-12-05 02:57:26 | command: python scripts/train_unimodal_baseline.py --features wav2vec2 egemaps
+git commit: 5d46066 (+uncommitted changes)
+==============================================================================
+[02:57:27] features (5531, 88) | 5531 utterances | seeds [42, 123, 2026]
+[02:57:45] seed 42 | test Ses1 | WA 0.472 UA 0.556 F1 0.448 | val UA 0.666 | best epoch 10 of 23 | 18s
+[02:58:17] seed 42 | test Ses2 | WA 0.589 UA 0.617 F1 0.598 | val UA 0.652 | best epoch 21 of 34 | 32s
+[02:58:53] seed 42 | test Ses3 | WA 0.542 UA 0.537 F1 0.533 | val UA 0.671 | best epoch 30 of 43 | 36s
+[02:59:07] seed 42 | test Ses4 | WA 0.557 UA 0.576 F1 0.560 | val UA 0.610 | best epoch 3 of 16 | 14s
+[02:59:33] seed 42 | test Ses5 | WA 0.546 UA 0.592 F1 0.548 | val UA 0.656 | best epoch 19 of 32 | 26s
+[02:59:53] seed 123 | test Ses1 | WA 0.478 UA 0.564 F1 0.456 | val UA 0.664 | best epoch 12 of 25 | 20s
+[03:00:31] seed 123 | test Ses2 | WA 0.590 UA 0.628 F1 0.596 | val UA 0.652 | best epoch 25 of 38 | 38s
+[03:01:13] seed 123 | test Ses3 | WA 0.543 UA 0.536 F1 0.536 | val UA 0.666 | best epoch 33 of 46 | 43s
+[03:01:48] seed 123 | test Ses4 | WA 0.555 UA 0.570 F1 0.545 | val UA 0.627 | best epoch 44 of 57 | 35s
+[03:02:08] seed 123 | test Ses5 | WA 0.536 UA 0.584 F1 0.540 | val UA 0.669 | best epoch 25 of 38 | 20s
+[03:02:25] seed 2026 | test Ses1 | WA 0.489 UA 0.571 F1 0.471 | val UA 0.642 | best epoch 14 of 27 | 17s
+[03:02:43] seed 2026 | test Ses2 | WA 0.601 UA 0.623 F1 0.609 | val UA 0.647 | best epoch 15 of 28 | 18s
+[03:02:54] seed 2026 | test Ses3 | WA 0.529 UA 0.528 F1 0.520 | val UA 0.630 | best epoch 4 of 17 | 11s
+[03:03:08] seed 2026 | test Ses4 | WA 0.565 UA 0.582 F1 0.555 | val UA 0.672 | best epoch 11 of 24 | 14s
+[03:03:18] seed 2026 | test Ses5 | WA 0.535 UA 0.583 F1 0.540 | val UA 0.616 | best epoch 4 of 17 | 10s
+[03:03:18] RESULT egemaps: WA 0.542+/-0.039  UA 0.577+/-0.030  macro-F1 0.537+/-0.048  -> C:\Msc\ARP\Research project\Research project\results\voice_baseline\egemaps
+finished 2026-12-05 03:03:18 (5.9 min)

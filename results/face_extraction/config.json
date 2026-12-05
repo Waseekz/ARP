@@ -1,0 +1,47 @@
+{
+  "started": "2026-12-05 02:48:42",
+  "command": "python scripts/extract_face_crops.py",
+  "git_commit": "5d46066 (+uncommitted changes)",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.4",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "settings": {
+    "fps_sample": 2.0,
+    "min_frames": 4,
+    "max_frames": 16,
+    "crop_size": 112,
+    "margin": 0.2,
+    "panels": {
+      "left": [
+        0,
+        118,
+        359,
+        364
+      ],
+      "right": [
+        360,
+        118,
+        720,
+        364
+      ]
+    },
+    "detector": "facenet-pytorch MTCNN (keep_all)",
+    "face_selection": "candidates with prob >= 0.9; nearest to the dialog/panel anchor (median centre of faces with prob >= 0.99); rejected if farther than 2.5 face heights",
+    "quality_fields": [
+      "face_found",
+      "det_prob",
+      "face_height_px",
+      "brightness",
+      "sharpness",
+      "n_faces"
+    ],
+    "n_dialogs": 151,
+    "n_utterances": 5531,
+    "output": "C:\\Msc\\ARP\\Research project\\Research project\\data\\processed\\features\\iemocap_face_crops.h5"
+  }
+}

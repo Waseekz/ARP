@@ -1,0 +1,22 @@
+{
+  "utterances": 5531,
+  "frames_sampled": 48621,
+  "frames_with_face": 47603,
+  "face_detection_rate": 0.9790625449908475,
+  "utterances_without_any_face": 49,
+  "frames_with_multiple_faces": 5332,
+  "mean_det_prob_when_found": 0.9985906003340018,
+  "detection_rate_by_session": {
+    "1": 0.9952,
+    "2": 0.9697,
+    "3": 0.9855,
+    "4": 0.9971,
+    "5": 0.9512
+  },
+  "detection_rate_by_side": {
+    "left": 0.9927,
+    "right": 0.9644
+  },
+  "mean_face_height_px": 46.882005777118934,
+  "minutes": 32.1
+}

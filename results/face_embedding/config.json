@@ -1,0 +1,21 @@
+{
+  "started": "2026-12-05 03:57:23",
+  "command": "python scripts/embed_faces.py",
+  "git_commit": "5d46066 (+uncommitted changes)",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.4",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "settings": {
+    "checkpoint": "C:\\Msc\\ARP\\Research project\\Research project\\results\\face_encoder\\checkpoints\\fer_resnet50_best.pt",
+    "checkpoint_epoch": 21,
+    "checkpoint_public_test_acc": 0.711340206185567,
+    "image_size": 224,
+    "input_format": "RGB crop -> grayscale 48x48 (FER2013 format) -> resize -> 3ch ImageNet norm",
+    "pooling": "mean + std over frames with a detected face; zeros if none"
+  }
+}

@@ -1,0 +1,162 @@
+"""Turn the logged results into report-ready figures (PNG) in results/figures/.
+
+Reads only the run records in results/ (no datasets needed), so the figures can be
+regenerated any time after a run:
+  fer_training_curves.png     face encoder: train vs PublicTest accuracy, and train loss, per epoch
+  baseline_ua_by_session.png  unimodal baselines: UA per held-out session (mean of 3 seeds)
+  baseline_confusions.png     unimodal baselines: row-normalised confusion matrices (%)
+  wav2vec2_layer_weights.png  learned wav2vec 2.0 layer mix (mean over 15 fold-runs)
+
+Usage:
+  python scripts/plot_results.py
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.utils.config import load_paths  # noqa: E402
+
+# Validated reference palette (categorical slots 1-3 pass all-pairs CVD checks), light mode
+SERIES = ["#257de0", "#f47230", "#00b894"]
+INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
+BLUE_RAMP = LinearSegmentedColormap.from_list(
+    "blue_seq", ["#ffffff", "#cce3fd", "#84b9f3", "#338ced", "#2370cd", "#0f4a96"])
+CLASSES_4 = ["neutral", "happy", "angry", "sad"]
+BASELINES = [("voice_baseline", "wav2vec2", "Voice: wav2vec 2.0"),
+             ("voice_baseline", "egemaps", "Voice: eGeMAPS"),
+             ("face_baseline", "face_resnet50", "Face: ResNet-50 (FER2013)")]
+
+plt.rcParams.update({
+    "font.family": ["Segoe UI", "DejaVu Sans"], "font.size": 10, "text.color": INK,
+    "axes.edgecolor": AXIS, "axes.labelcolor": INK2, "axes.titlecolor": INK, "axes.titlesize": 11,
+    "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "axes.axisbelow": True,
+    "grid.color": GRID, "grid.linewidth": 0.8, "xtick.color": INK2, "ytick.color": INK2,
+    "legend.frameon": False, "legend.labelcolor": INK2, "figure.dpi": 150, "savefig.bbox": "tight",
+})
+
+
+def fer_curves(res: Path, out: Path) -> None:
+    path = res / "face_encoder" / "training_history.csv"
+    if not path.exists():
+        return
+    h = pd.read_csv(path)
+    best = h.loc[h["val_acc"].idxmax()]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(10, 3.6))
+    for col, name, color in (("train_acc", "Training (augmented)", SERIES[0]),
+                             ("val_acc", "PublicTest (validation)", SERIES[1])):
+        a.plot(h["epoch"], h[col] * 100, color=color, lw=2, marker="o", ms=4, label=name)
+        a.annotate(name.split(" ")[0], (h["epoch"].iloc[-1], h[col].iloc[-1] * 100), xytext=(6, 0),
+                   textcoords="offset points", va="center", color=INK2, fontsize=9)
+    a.scatter([best["epoch"]], [best["val_acc"] * 100], s=80, facecolor="none", edgecolor=INK, zorder=5)
+    a.annotate(f"best: epoch {int(best['epoch'])}, {best['val_acc'] * 100:.1f}%",
+               (best["epoch"], best["val_acc"] * 100), xytext=(0, -18), textcoords="offset points",
+               ha="center", color=INK, fontsize=9)
+    a.set(title="Face encoder accuracy per epoch", xlabel="Epoch", ylabel="Accuracy (%)",
+          xlim=(0.5, h["epoch"].iloc[-1] + max(2.5, len(h) * 0.18)))
+    a.legend(loc="lower right")
+    b.plot(h["epoch"], h["train_loss"], color=SERIES[0], lw=2, marker="o", ms=4)
+    b.set(title="Training loss (label-smoothed cross-entropy)", xlabel="Epoch", ylabel="Loss")
+    fig.savefig(out / "fer_training_curves.png")
+    plt.close(fig)
+
+
+def available(res: Path):
+    return [(g, f, n) for g, f, n in BASELINES if (res / g / f / "summary.json").exists()]
+
+
+def ua_by_session(res: Path, out: Path) -> None:
+    runs = available(res)
+    if not runs:
+        return
+    fig, ax = plt.subplots(figsize=(9, 3.8))
+    width = 0.8 / len(runs)
+    sessions = np.arange(1, 6)
+    for i, (g, f, name) in enumerate(runs):
+        fm = pd.read_csv(res / g / f / "fold_metrics.csv")
+        ua = fm.groupby("test_session")["ua"].mean().reindex(sessions) * 100
+        mean = json.loads((res / g / f / "summary.json").read_text())["fold_mean"]["ua"] * 100
+        ax.bar(sessions + (i - (len(runs) - 1) / 2) * width, ua, width=width * 0.92, color=SERIES[i],
+               label=f"{name} (mean {mean:.1f}%)")
+    ax.axhline(25, color=AXIS, lw=1)
+    ax.text(1.005, 25, "chance\n(25%)", transform=ax.get_yaxis_transform(), ha="left", va="center",
+            color=INK2, fontsize=8)
+    ax.set(title="Unweighted accuracy (UA) on each held-out IEMOCAP session (mean of 3 seeds)",
+           xlabel="Test session (both speakers unseen in training)", ylabel="UA (%)",
+           xticks=sessions, ylim=(0, 100))
+    ax.grid(axis="x", visible=False)
+    ax.legend(loc="upper left", ncols=len(runs), fontsize=8.5)
+    fig.savefig(out / "baseline_ua_by_session.png")
+    plt.close(fig)
+
+
+def confusions(res: Path, out: Path) -> None:
+    runs = available(res)
+    if not runs:
+        return
+    fig, axes = plt.subplots(1, len(runs), figsize=(3.9 * len(runs), 3.8), squeeze=False,
+                             gridspec_kw={"wspace": 0.35})
+    for k, (ax, (g, f, name)) in enumerate(zip(axes[0], runs)):
+        s = json.loads((res / g / f / "summary.json").read_text())
+        cm = s.get("confusion_pooled_first_seed", s.get("confusion_pooled_seed0"))
+        cm = np.array(cm["matrix"] if isinstance(cm, dict) else cm, dtype=float)
+        pct = cm / cm.sum(axis=1, keepdims=True) * 100
+        ax.imshow(pct, cmap=BLUE_RAMP, vmin=0, vmax=100)
+        for r in range(4):
+            for c in range(4):
+                ax.text(c, r, f"{pct[r, c]:.0f}", ha="center", va="center", fontsize=9,
+                        color="#ffffff" if pct[r, c] > 55 else INK)
+        ax.set(title=f"{name}\nUA {s['fold_mean']['ua'] * 100:.1f}%", xticks=range(4), yticks=range(4),
+               xticklabels=CLASSES_4, yticklabels=CLASSES_4 if k == 0 else [], xlabel="Predicted",
+               ylabel="True class" if k == 0 else "")
+        ax.grid(False)
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+    fig.suptitle("Confusion matrices, % of each true class (all 5 test sessions, first seed)",
+                 color=INK, fontsize=11, y=1.04)
+    fig.savefig(out / "baseline_confusions.png")
+    plt.close(fig)
+
+
+def layer_weights(res: Path, out: Path) -> None:
+    path = res / "voice_baseline" / "wav2vec2" / "layer_weights.csv"
+    if not path.exists():
+        return
+    w = pd.read_csv(path).filter(like="layer_")
+    mean, sd = w.mean() * 100, w.std() * 100
+    fig, ax = plt.subplots(figsize=(8, 3.2))
+    x = np.arange(len(mean))
+    ax.bar(x, mean, yerr=sd, color=SERIES[0], width=0.7, error_kw={"ecolor": INK2, "lw": 1, "capsize": 2})
+    ax.axhline(100 / len(mean), color=AXIS, lw=1)
+    ax.annotate("equal weighting", (len(mean) - 0.5, 100 / len(mean)), xytext=(0, 3),
+                textcoords="offset points", ha="right", color=INK2, fontsize=8)
+    ax.set(title="Which wav2vec 2.0 layers the voice model relies on (mean +/- SD, 15 fold-runs)",
+           xlabel="Layer (0 = CNN features, 1-12 = transformer blocks)", ylabel="Learned weight (%)",
+           xticks=x)
+    ax.grid(axis="x", visible=False)
+    fig.savefig(out / "wav2vec2_layer_weights.png")
+    plt.close(fig)
+
+
+def main() -> None:
+    res = load_paths()["results_dir"]
+    out = res / "figures"
+    out.mkdir(parents=True, exist_ok=True)
+    for fn in (fer_curves, ua_by_session, confusions, layer_weights):
+        fn(res, out)
+    print("figures:", sorted(p.name for p in out.glob("*.png")))
+
+
+if __name__ == "__main__":
+    main()

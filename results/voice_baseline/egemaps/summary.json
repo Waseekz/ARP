@@ -1,5 +1,6 @@
 {
   "feature": "egemaps",
+  "description": "openSMILE eGeMAPSv02 functionals (88)",
   "protocol": "IEMOCAP 4-class (exc->hap), 5-fold LOSO, 10% stratified val from training sessions",
   "seeds": [
     42,
@@ -37,32 +38,40 @@
     "angry": 0.6875,
     "sad": 0.7998
   },
-  "confusion_pooled_seed0": [
-    [
-      758,
-      325,
-      122,
-      503
+  "confusion_pooled_first_seed": {
+    "rows=true, cols=pred": [
+      "neutral",
+      "happy",
+      "angry",
+      "sad"
     ],
-    [
-      377,
-      635,
-      388,
-      236
-    ],
-    [
-      126,
-      186,
-      731,
-      60
-    ],
-    [
-      133,
-      45,
-      39,
-      867
+    "matrix": [
+      [
+        758,
+        325,
+        122,
+        503
+      ],
+      [
+        377,
+        635,
+        388,
+        236
+      ],
+      [
+        126,
+        186,
+        731,
+        60
+      ],
+      [
+        133,
+        45,
+        39,
+        867
+      ]
     ]
-  ],
+  },
   "ua_by_speaker_gender": {
     "F": 0.5918423688072575,
     "M": 0.557939226843919

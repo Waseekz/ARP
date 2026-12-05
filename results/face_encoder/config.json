@@ -1,0 +1,32 @@
+{
+  "started": "2026-12-05 02:44:39",
+  "command": "python scripts/train_face_encoder.py",
+  "git_commit": "5d46066 (+uncommitted changes)",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.4",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "settings": {
+    "epochs": 25,
+    "batch_size": 64,
+    "lr": 0.01,
+    "weight_decay": 0.0005,
+    "label_smoothing": 0.1,
+    "image_size": 224,
+    "warmup_epochs": 1.0,
+    "seed": 42,
+    "max_steps": null,
+    "out_name": "face_encoder",
+    "optimizer": "SGD nesterov momentum 0.9",
+    "schedule": "linear warmup + cosine",
+    "augmentation": "GPU affine: rotation +/-10 deg, scale 0.9-1.1, shift +/-8%, hflip",
+    "precision": "bf16 autocast",
+    "init": "torchvision ResNet50 IMAGENET1K_V1",
+    "selection": "best PublicTest accuracy",
+    "steps_per_epoch": 449
+  }
+}

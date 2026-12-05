@@ -1,0 +1,24 @@
+
+==============================================================================
+IEMOCAP 4-class LOSO baseline: face_ferprobs (7 FER2013 expression probabilities per frame, mean+std pooled over frames (14))
+started 2026-12-05 03:58:47 | command: python scripts/train_unimodal_baseline.py --features face_ferprobs
+git commit: 5d46066 (+uncommitted changes)
+==============================================================================
+[03:58:48] features (5531, 1, 14) | 5531 utterances | seeds [42, 123, 2026]
+[03:58:57] seed 42 | test Ses1 | WA 0.509 UA 0.498 F1 0.490 | val UA 0.467 | best epoch 57 of 70 | 9s
+[03:58:59] seed 42 | test Ses2 | WA 0.476 UA 0.447 F1 0.418 | val UA 0.486 | best epoch 6 of 19 | 2s
+[03:59:02] seed 42 | test Ses3 | WA 0.395 UA 0.418 F1 0.373 | val UA 0.515 | best epoch 9 of 22 | 2s
+[03:59:05] seed 42 | test Ses4 | WA 0.379 UA 0.367 F1 0.371 | val UA 0.502 | best epoch 18 of 31 | 3s
+[03:59:08] seed 42 | test Ses5 | WA 0.533 UA 0.467 F1 0.463 | val UA 0.523 | best epoch 16 of 29 | 3s
+[03:59:10] seed 123 | test Ses1 | WA 0.487 UA 0.481 F1 0.472 | val UA 0.461 | best epoch 12 of 25 | 3s
+[03:59:13] seed 123 | test Ses2 | WA 0.460 UA 0.441 F1 0.411 | val UA 0.501 | best epoch 8 of 21 | 2s
+[03:59:15] seed 123 | test Ses3 | WA 0.405 UA 0.425 F1 0.385 | val UA 0.475 | best epoch 5 of 18 | 2s
+[03:59:18] seed 123 | test Ses4 | WA 0.379 UA 0.361 F1 0.367 | val UA 0.522 | best epoch 10 of 23 | 3s
+[03:59:22] seed 123 | test Ses5 | WA 0.538 UA 0.480 F1 0.477 | val UA 0.481 | best epoch 26 of 39 | 4s
+[03:59:24] seed 2026 | test Ses1 | WA 0.487 UA 0.477 F1 0.461 | val UA 0.460 | best epoch 6 of 19 | 2s
+[03:59:28] seed 2026 | test Ses2 | WA 0.473 UA 0.438 F1 0.410 | val UA 0.504 | best epoch 31 of 44 | 5s
+[03:59:31] seed 2026 | test Ses3 | WA 0.405 UA 0.422 F1 0.392 | val UA 0.476 | best epoch 9 of 22 | 3s
+[03:59:33] seed 2026 | test Ses4 | WA 0.393 UA 0.372 F1 0.379 | val UA 0.524 | best epoch 2 of 15 | 2s
+[03:59:37] seed 2026 | test Ses5 | WA 0.546 UA 0.477 F1 0.474 | val UA 0.448 | best epoch 28 of 41 | 5s
+[03:59:38] RESULT face_ferprobs: WA 0.458+/-0.060  UA 0.438+/-0.044  macro-F1 0.423+/-0.045  -> C:\Msc\ARP\Research project\Research project\results\face_baseline\face_ferprobs
+finished 2026-12-05 03:59:38 (0.8 min)

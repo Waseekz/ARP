@@ -1,0 +1,24 @@
+
+==============================================================================
+IEMOCAP 4-class LOSO baseline: wav2vec2 (frozen wav2vec2-base, 13 layers, mean+std pooled over time)
+started 2026-12-05 02:50:54 | command: python scripts/train_unimodal_baseline.py --features wav2vec2 egemaps
+git commit: 5d46066 (+uncommitted changes)
+==============================================================================
+[02:50:55] features (5531, 13, 1536) | 5531 utterances | seeds [42, 123, 2026]
+[02:51:21] seed 42 | test Ses1 | WA 0.627 UA 0.682 F1 0.642 | val UA 0.787 | best epoch 8 of 21 | 26s
+[02:51:51] seed 42 | test Ses2 | WA 0.687 UA 0.699 F1 0.700 | val UA 0.775 | best epoch 19 of 32 | 29s
+[02:52:19] seed 42 | test Ses3 | WA 0.659 UA 0.659 F1 0.659 | val UA 0.789 | best epoch 18 of 31 | 29s
+[02:52:36] seed 42 | test Ses4 | WA 0.638 UA 0.622 F1 0.623 | val UA 0.738 | best epoch 13 of 26 | 17s
+[02:52:50] seed 42 | test Ses5 | WA 0.657 UA 0.644 F1 0.653 | val UA 0.756 | best epoch 13 of 26 | 14s
+[02:53:12] seed 123 | test Ses1 | WA 0.647 UA 0.696 F1 0.661 | val UA 0.774 | best epoch 12 of 25 | 22s
+[02:53:57] seed 123 | test Ses2 | WA 0.662 UA 0.695 F1 0.671 | val UA 0.752 | best epoch 32 of 45 | 45s
+[02:54:15] seed 123 | test Ses3 | WA 0.654 UA 0.654 F1 0.653 | val UA 0.813 | best epoch 11 of 24 | 18s
+[02:54:44] seed 123 | test Ses4 | WA 0.679 UA 0.670 F1 0.669 | val UA 0.779 | best epoch 26 of 39 | 29s
+[02:55:12] seed 123 | test Ses5 | WA 0.660 UA 0.658 F1 0.656 | val UA 0.788 | best epoch 33 of 46 | 28s
+[02:55:29] seed 2026 | test Ses1 | WA 0.634 UA 0.684 F1 0.646 | val UA 0.784 | best epoch 10 of 23 | 17s
+[02:55:43] seed 2026 | test Ses2 | WA 0.670 UA 0.700 F1 0.679 | val UA 0.754 | best epoch 8 of 21 | 14s
+[02:56:02] seed 2026 | test Ses3 | WA 0.624 UA 0.629 F1 0.614 | val UA 0.786 | best epoch 8 of 21 | 19s
+[02:56:43] seed 2026 | test Ses4 | WA 0.649 UA 0.639 F1 0.637 | val UA 0.778 | best epoch 17 of 30 | 40s
+[02:57:26] seed 2026 | test Ses5 | WA 0.650 UA 0.637 F1 0.640 | val UA 0.747 | best epoch 24 of 37 | 43s
+[02:57:26] RESULT wav2vec2: WA 0.653+/-0.018  UA 0.665+/-0.027  macro-F1 0.653+/-0.022  -> C:\Msc\ARP\Research project\Research project\results\voice_baseline\wav2vec2
+finished 2026-12-05 02:57:26 (6.5 min)

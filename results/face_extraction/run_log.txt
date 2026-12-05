@@ -1,0 +1,25 @@
+
+==============================================================================
+IEMOCAP speaker face crops (MTCNN, largest face in speaker's panel)
+started 2026-12-05 02:48:42 | command: python scripts/extract_face_crops.py
+git commit: 5d46066 (+uncommitted changes)
+==============================================================================
+[02:48:43] 5531 utterances in 151 dialogs -> C:\Msc\ARP\Research project\Research project\data\processed\features\iemocap_face_crops.h5
+[02:51:24] dialog 10/151 (Ses01F_script01_3) | utterances 337/5531 | frames 2969 | 2.7 min, ~38 min left
+[02:55:12] dialog 20/151 (Ses01M_impro06) | utterances 738/5531 | frames 6358 | 6.5 min, ~42 min left
+[03:00:01] dialog 30/151 (Ses02F_impro02) | utterances 1112/5531 | frames 10010 | 11.3 min, ~46 min left
+[03:03:56] dialog 40/151 (Ses02F_script02_1) | utterances 1445/5531 | frames 13153 | 15.2 min, ~42 min left
+[03:05:37] dialog 50/151 (Ses02M_impro07) | utterances 1824/5531 | frames 16355 | 16.9 min, ~34 min left
+[03:07:05] dialog 60/151 (Ses03F_impro02) | utterances 2162/5531 | frames 19328 | 18.4 min, ~28 min left
+[03:08:54] dialog 70/151 (Ses03F_script02_1) | utterances 2538/5531 | frames 22604 | 20.2 min, ~23 min left
+[03:10:31] dialog 80/151 (Ses03M_impro06) | utterances 2911/5531 | frames 25713 | 21.8 min, ~19 min left
+[03:12:04] dialog 90/151 (Ses03M_script03_2) | utterances 3259/5531 | frames 29085 | 23.3 min, ~16 min left
+[03:13:35] dialog 100/151 (Ses04F_script01_2) | utterances 3629/5531 | frames 32272 | 24.9 min, ~13 min left
+[03:14:46] dialog 110/151 (Ses04M_impro05) | utterances 3916/5531 | frames 34817 | 26.1 min, ~10 min left
+[03:16:03] dialog 120/151 (Ses04M_script03_2) | utterances 4290/5531 | frames 38013 | 27.3 min, ~7 min left
+[03:17:57] dialog 130/151 (Ses05F_script01_2) | utterances 4737/5531 | frames 41571 | 29.2 min, ~5 min left
+[03:19:19] dialog 140/151 (Ses05M_impro05) | utterances 5103/5531 | frames 44863 | 30.6 min, ~2 min left
+[03:20:43] dialog 150/151 (Ses05M_script03_1) | utterances 5478/5531 | frames 48236 | 32.0 min, ~0 min left
+[03:20:52] dialog 151/151 (Ses05M_script03_2) | utterances 5531/5531 | frames 48621 | 32.1 min, ~0 min left
+[03:20:52] RESULT detection rate 0.979 over 48621 frames | utterances without any face: 49 | multi-face frames: 5332
+finished 2026-12-05 03:20:52 (32.2 min)

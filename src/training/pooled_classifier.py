@@ -76,15 +76,22 @@ def train_eval_fold(x_train: np.ndarray, y_train: np.ndarray, x_test: np.ndarray
             return torch.softmax(model(x), dim=-1).cpu().numpy()
 
     best_ua, best_state, best_epoch, bad = -1.0, None, 0, 0
+    history = []
     for epoch in range(cfg.max_epochs):
         model.train()
         perm = torch.randperm(len(yt), generator=gen).to(device)
+        loss_sum = 0.0
         for i in range(0, len(perm), cfg.batch_size):
             b = perm[i:i + cfg.batch_size]
             opt.zero_grad()
-            loss_fn(model(xt[b]), yt[b]).backward()
+            loss = loss_fn(model(xt[b]), yt[b])
+            loss.backward()
             opt.step()
-        val_ua = classification_metrics(yv, predict(xv).argmax(1), num_classes)["ua"]
+            loss_sum += float(loss.detach()) * len(b)
+        val_m = classification_metrics(yv, predict(xv).argmax(1), num_classes)
+        val_ua = val_m["ua"]
+        history.append({"epoch": epoch, "train_loss": loss_sum / len(perm), "val_wa": val_m["wa"],
+                        "val_ua": val_ua, "val_macro_f1": val_m["macro_f1"]})
         if val_ua > best_ua:
             best_ua, best_epoch, bad = val_ua, epoch, 0
             best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
@@ -101,6 +108,7 @@ def train_eval_fold(x_train: np.ndarray, y_train: np.ndarray, x_test: np.ndarray
         "val_ua": best_ua,
         "best_epoch": best_epoch,
         "layer_weights": model.layer_weights().detach().cpu().numpy(),
+        "history": history,
         "n_train": int(len(idx_tr)),
         "n_val": int(len(idx_val)),
     }

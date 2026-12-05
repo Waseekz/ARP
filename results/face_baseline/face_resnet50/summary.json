@@ -1,0 +1,96 @@
+{
+  "feature": "face_resnet50",
+  "description": "FER2013-fine-tuned ResNet-50 frame embeddings, mean+std pooled over frames",
+  "protocol": "IEMOCAP 4-class (exc->hap), 5-fold LOSO, 10% stratified val from training sessions",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "n_utterances": 5531,
+  "fold_mean": {
+    "wa": 0.47390518720496566,
+    "ua": 0.457812084592246,
+    "macro_f1": 0.44907926920496133,
+    "weighted_f1": 0.46809542264571663
+  },
+  "fold_std": {
+    "wa": 0.059008129639096435,
+    "ua": 0.05057309714856426,
+    "macro_f1": 0.05367752025647287,
+    "weighted_f1": 0.055510528602274054
+  },
+  "seed_std_of_fold_mean": {
+    "wa": 0.015384623108165536,
+    "ua": 0.015019701644870462,
+    "macro_f1": 0.017733566901634978,
+    "weighted_f1": 0.0167865626982468
+  },
+  "pooled_mean_over_seeds": {
+    "wa": 0.4742963900439945,
+    "ua": 0.45711747324236,
+    "macro_f1": 0.45650828001421173,
+    "weighted_f1": 0.47215609746066195
+  },
+  "per_class_recall_pooled": {
+    "neutral": 0.4356,
+    "happy": 0.6577,
+    "angry": 0.3373,
+    "sad": 0.3979
+  },
+  "confusion_pooled_first_seed": {
+    "rows=true, cols=pred": [
+      "neutral",
+      "happy",
+      "angry",
+      "sad"
+    ],
+    "matrix": [
+      [
+        745,
+        211,
+        325,
+        427
+      ],
+      [
+        277,
+        1025,
+        170,
+        164
+      ],
+      [
+        400,
+        194,
+        381,
+        128
+      ],
+      [
+        402,
+        125,
+        125,
+        432
+      ]
+    ]
+  },
+  "ua_by_speaker_gender": {
+    "F": 0.48729055514770486,
+    "M": 0.4230930935362056
+  },
+  "per_session_ua": {
+    "1": 0.5266,
+    "2": 0.4782,
+    "3": 0.4608,
+    "4": 0.387,
+    "5": 0.4364
+  },
+  "train_config": {
+    "hidden_dim": 256,
+    "dropout": 0.3,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "batch_size": 64,
+    "max_epochs": 100,
+    "patience": 12,
+    "val_fraction": 0.1
+  }
+}

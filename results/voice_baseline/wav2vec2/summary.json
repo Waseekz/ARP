@@ -1,5 +1,6 @@
 {
   "feature": "wav2vec2",
+  "description": "frozen wav2vec2-base, 13 layers, mean+std pooled over time",
   "protocol": "IEMOCAP 4-class (exc->hap), 5-fold LOSO, 10% stratified val from training sessions",
   "seeds": [
     42,
@@ -37,32 +38,40 @@
     "angry": 0.7815,
     "sad": 0.734
   },
-  "confusion_pooled_seed0": [
-    [
-      987,
-      269,
-      105,
-      347
+  "confusion_pooled_first_seed": {
+    "rows=true, cols=pred": [
+      "neutral",
+      "happy",
+      "angry",
+      "sad"
     ],
-    [
-      275,
-      999,
-      191,
-      171
-    ],
-    [
-      112,
-      113,
-      844,
-      34
-    ],
-    [
-      164,
-      109,
-      26,
-      785
+    "matrix": [
+      [
+        987,
+        269,
+        105,
+        347
+      ],
+      [
+        275,
+        999,
+        191,
+        171
+      ],
+      [
+        112,
+        113,
+        844,
+        34
+      ],
+      [
+        164,
+        109,
+        26,
+        785
+      ]
     ]
-  ],
+  },
   "ua_by_speaker_gender": {
     "F": 0.681141714157297,
     "M": 0.6596388138460976

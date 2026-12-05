@@ -1,0 +1,104 @@
+{
+  "best_epoch": 21,
+  "classes": [
+    "angry",
+    "disgust",
+    "fear",
+    "happy",
+    "sad",
+    "surprise",
+    "neutral"
+  ],
+  "public_test": {
+    "wa": 0.711340206185567,
+    "macro_f1": 0.6959473535981757,
+    "n": 3589
+  },
+  "private_test_official": {
+    "wa": 0.7297297297297297,
+    "ua": 0.7188815336648972,
+    "macro_f1": 0.7226995959827927,
+    "n": 3589,
+    "per_class_recall": {
+      "angry": 0.6354,
+      "disgust": 0.7455,
+      "fear": 0.5322,
+      "happy": 0.9056,
+      "sad": 0.5926,
+      "surprise": 0.8462,
+      "neutral": 0.7748
+    },
+    "confusion (rows=true, cols=pred)": [
+      [
+        312,
+        5,
+        54,
+        12,
+        62,
+        5,
+        41
+      ],
+      [
+        6,
+        41,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      [
+        62,
+        1,
+        281,
+        11,
+        91,
+        32,
+        50
+      ],
+      [
+        11,
+        0,
+        11,
+        796,
+        17,
+        14,
+        30
+      ],
+      [
+        52,
+        3,
+        54,
+        17,
+        352,
+        7,
+        109
+      ],
+      [
+        10,
+        0,
+        20,
+        21,
+        5,
+        352,
+        8
+      ],
+      [
+        18,
+        1,
+        32,
+        18,
+        70,
+        2,
+        485
+      ]
+    ]
+  },
+  "private_test_dedup": {
+    "wa": 0.7103907906694941,
+    "ua": 0.6855828122899731,
+    "macro_f1": 0.6900599540430614,
+    "n": 3301
+  },
+  "note": "wa = accuracy; private_test_dedup excludes PrivateTest images whose pixels also occur in Training"
+}

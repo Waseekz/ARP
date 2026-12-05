@@ -1,0 +1,40 @@
+
+==============================================================================
+IEMOCAP face embeddings from the FER2013-fine-tuned ResNet-50
+started 2026-12-05 03:54:17 | command: python scripts/embed_faces.py
+git commit: 5d46066 (+uncommitted changes)
+==============================================================================
+[03:54:21] 5531 utterances, 48621 frames, checkpoint epoch 21
+[03:54:22]   frames 256/48621
+[03:54:38]   frames 10496/48621
+[03:54:54]   frames 20736/48621
+[03:55:10]   frames 30976/48621
+[03:55:28]   frames 41216/48621
+[03:55:40] mean FER2013 expression probabilities per IEMOCAP class (rows) - sanity check:
+[03:55:40]              angry  disgust     fear    happy      sad  surpris  neutral
+[03:55:40]   neutral    0.058    0.023    0.076    0.094    0.309    0.027    0.413
+[03:55:40]   happy      0.059    0.021    0.046    0.404    0.183    0.026    0.261
+[03:55:40]   angry      0.074    0.024    0.094    0.110    0.254    0.032    0.412
+[03:55:40]   sad        0.051    0.025    0.076    0.098    0.332    0.027    0.391
+[03:55:40] RESULT saved per-frame embeddings and pooled features ((5531, 1, 4096)) to C:\Msc\ARP\Research project\Research project\data\processed\features
+finished 2026-12-05 03:55:40 (1.4 min)
+
+==============================================================================
+IEMOCAP face embeddings from the FER2013-fine-tuned ResNet-50
+started 2026-12-05 03:57:23 | command: python scripts/embed_faces.py
+git commit: 5d46066 (+uncommitted changes)
+==============================================================================
+[03:57:26] 5531 utterances, 48621 frames, checkpoint epoch 21
+[03:57:26]   frames 256/48621
+[03:57:42]   frames 10496/48621
+[03:57:58]   frames 20736/48621
+[03:58:14]   frames 30976/48621
+[03:58:30]   frames 41216/48621
+[03:58:42] mean FER2013 expression probabilities per IEMOCAP class (rows) - sanity check:
+[03:58:42]              angry  disgust     fear    happy      sad  surpris  neutral
+[03:58:42]   neutral    0.058    0.023    0.076    0.094    0.309    0.027    0.413
+[03:58:42]   happy      0.059    0.021    0.046    0.404    0.183    0.026    0.261
+[03:58:42]   angry      0.074    0.024    0.094    0.110    0.254    0.032    0.412
+[03:58:42]   sad        0.051    0.025    0.076    0.098    0.332    0.027    0.391
+[03:58:42] RESULT saved per-frame embeddings and pooled features ((5531, 1, 4096)) to C:\Msc\ARP\Research project\Research project\data\processed\features
+finished 2026-12-05 03:58:42 (1.3 min)

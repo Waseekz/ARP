@@ -38,3 +38,6 @@ logs/
 .DS_Store
 Thumbs.db
 ~$*.docx
+
+# Anything showing IEMOCAP actors (sample sheets, crops) stays on this computer only
+*_LOCAL_ONLY*

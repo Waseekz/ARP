@@ -18,17 +18,44 @@ This project designs, implements, and evaluates a bimodal (facial + vocal) emoti
 ```text
 configs/        YAML experiment & environment path configurations
 data/           Dataset storage (gitignored; see data/README.md)
+docs/           EXPERIMENT_LOG.md: dated record of every run, its settings and results
 src/
-  utils/        Deterministic seeding, config resolution, logging
+  utils/        Seeding, config resolution, run logging (run_log.txt + config.json)
   data/         IEMOCAP (5-fold LOSO), FER2013, CMU-MOSEI & CMU-MOSI loaders
-  degradation/  8 telehealth physical degradations + Signal Quality Monitor
-  models/       Facial/Vocal encoders & interchangeable FusionModel variants
-  evaluation/   WA, UA, Macro-F1, McNemar, Wilcoxon, Bootstrap CI, Fairness
-scripts/        CLI runners for dataset auditing, downloading, training, eval
-tests/          Unit & leakage-integrity verification tests (TC01-TC10)
-notebooks/      Google Colab GPU execution notebooks synced with src/
-results/        Logged CSV metrics, confusion matrices, degradation plots
+  features/     Voice (wav2vec 2.0, eGeMAPS) and face (crops, quality cues) features
+  models/       Voice head, FER2013 ResNet-50 face encoder (fusion models to come)
+  training/     Leave-one-session-out fold trainer
+  degradation/  Telehealth degradations (to come)
+  evaluation/   WA, UA, macro-F1 (statistical tests to come)
+scripts/        One runnable script per pipeline step (see below)
+tests/          Unit and leakage-integrity tests
+results/        One folder per step: run_log.txt, config.json, training_history.csv,
+                metrics (summary.json / fold_metrics.csv / test_metrics.json)
 ```
+
+## Pipeline (run in this order)
+| Step | Command | Results folder |
+|---|---|---|
+| 1. Check datasets | `python scripts/audit_datasets.py` | `data/processed/dataset_audit_report.json` |
+| 2. Voice features | `python scripts/extract_audio_features.py` | `data/processed/features/` |
+| 3. Voice-only baselines | `python scripts/train_unimodal_baseline.py --features wav2vec2 egemaps` | `results/voice_baseline/` |
+| 4. Face encoder on FER2013 | `python scripts/train_face_encoder.py` | `results/face_encoder/` |
+| 5. IEMOCAP face crops | `python scripts/extract_face_crops.py` | `results/face_extraction/` |
+| 6. Face embeddings | `python scripts/embed_faces.py` | `results/face_embedding/` |
+| 7. Face-only baseline | `python scripts/train_unimodal_baseline.py --features face_resnet50 face_ferprobs` | `results/face_baseline/` |
+| 8. Figures | `python scripts/plot_results.py` | `results/figures/` |
+
+### Results so far (IEMOCAP 4-class, 5-fold leave-one-session-out, 3 seeds)
+| Model | UA | WA | Macro-F1 |
+|---|---|---|---|
+| Voice: wav2vec 2.0 (frozen) | 66.5 | 65.3 | 65.3 |
+| Voice: eGeMAPS | 57.7 | 54.2 | 53.7 |
+| Face: ResNet-50 fine-tuned on FER2013 | 45.8 | 47.4 | 44.9 |
+
+Face encoder on FER2013 PrivateTest: 73.0% accuracy (71.0% on the de-duplicated subset).
+
+Use the project environment: `.venv\Scripts\python.exe`. What each run found is written
+up in [docs/EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md).
 
 ## Quick Start (Local Windows or Google Colab)
 1. Configure dataset locations in `configs/paths.yaml`.
