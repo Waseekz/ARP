@@ -1,0 +1,79 @@
+{
+  "started": "2026-12-08 02:24:16",
+  "command": "python scripts/extract_degraded_features.py --modality audio",
+  "git_commit": "a4206d4 (+uncommitted changes)",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.4",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "settings": {
+    "utterances": 5531,
+    "conditions": [
+      "audio:clean_L0",
+      "audio:background_noise_L1",
+      "audio:background_noise_L2",
+      "audio:background_noise_L3",
+      "audio:narrowband_codec_L1",
+      "audio:narrowband_codec_L2",
+      "audio:narrowband_codec_L3",
+      "audio:audio_packet_loss_L1",
+      "audio:audio_packet_loss_L2",
+      "audio:audio_packet_loss_L3",
+      "audio:voice_missing_L1"
+    ],
+    "seq_layers": [
+      6,
+      7,
+      8
+    ],
+    "mtcnn_calls": "one utterance per call, as in the clean extraction",
+    "seed": "src.degradation.protocol.DEFAULT_SEED (per condition/level/utterance)",
+    "levels": {
+      "background_noise": [
+        "pink noise added at a speech-to-noise ratio of 20 dB",
+        "pink noise added at a speech-to-noise ratio of 10 dB",
+        "pink noise added at a speech-to-noise ratio of 0 dB"
+      ],
+      "narrowband_codec": [
+        "phone/VoIP channel: narrowband_8k",
+        "phone/VoIP channel: telephone_pstn_g711",
+        "phone/VoIP channel: voip_opus_6kbps"
+      ],
+      "audio_packet_loss": [
+        "5% of 40 ms audio packets lost (silence)",
+        "15% of 40 ms audio packets lost (silence)",
+        "30% of 40 ms audio packets lost (silence)"
+      ],
+      "voice_missing": [
+        "no audio at all"
+      ],
+      "low_resolution": [
+        "picture sent at 0.50 of its size and enlarged back",
+        "picture sent at 0.33 of its size and enlarged back",
+        "picture sent at 0.20 of its size and enlarged back"
+      ],
+      "poor_lighting": [
+        "under-exposed: gamma 1.8, brightness x0.65",
+        "under-exposed: gamma 2.8, brightness x0.4",
+        "under-exposed: gamma 4.2, brightness x0.2"
+      ],
+      "video_compression": [
+        "JPEG quality 50",
+        "JPEG quality 25",
+        "JPEG quality 10"
+      ],
+      "frame_loss": [
+        "10% of frames lost; the picture freezes on the last frame received",
+        "25% of frames lost; the picture freezes on the last frame received",
+        "50% of frames lost; the picture freezes on the last frame received"
+      ],
+      "face_missing": [
+        "no video at all (black frames)"
+      ]
+    }
+  }
+}

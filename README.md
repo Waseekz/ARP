@@ -47,6 +47,7 @@ results/        One folder per step: run_log.txt, config.json, training_history.
 | 9. Degradation levels: measurements and examples | `python scripts/make_degradation_examples.py` | `results/degradation_examples/` |
 | 10. Cache camera panels for degraded video tests | `python scripts/cache_speaker_panels.py` | `results/panel_cache/` |
 | 11. Damaged test inputs, every condition (~2 h) | `python scripts/extract_degraded_features.py --modality audio` and `--modality video` | `results/degraded_features/` |
+| 12. How much each condition changes the inputs | `python scripts/summarise_degraded_features.py` | `results/degraded_features/feature_change_vs_clean.csv` |
 
 ### Results so far (IEMOCAP 4-class, 5-fold leave-one-session-out, 3 seeds)
 Validation for early stopping uses two held-out training speakers (one female, one male), so

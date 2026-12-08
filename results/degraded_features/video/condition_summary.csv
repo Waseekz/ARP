@@ -1,0 +1,15 @@
+modality,condition,level,setting,face_found_pct,utterances_without_face,minutes,frames
+video,clean,0,original,97.9,49,17.4,48621.0
+video,low_resolution,1,picture sent at 0.50 of its size and enlarged back,96.76,60,13.5,48621.0
+video,low_resolution,2,picture sent at 0.33 of its size and enlarged back,93.87,91,12.2,48621.0
+video,low_resolution,3,picture sent at 0.20 of its size and enlarged back,62.52,806,11.3,48621.0
+video,poor_lighting,1,"under-exposed: gamma 1.8, brightness x0.65",96.72,61,28.7,48621.0
+video,poor_lighting,2,"under-exposed: gamma 2.8, brightness x0.4",81.13,453,10.7,48621.0
+video,poor_lighting,3,"under-exposed: gamma 4.2, brightness x0.2",47.41,2509,8.2,48621.0
+video,video_compression,1,JPEG quality 50,97.6,49,9.0,48621.0
+video,video_compression,2,JPEG quality 25,97.22,55,9.3,48621.0
+video,video_compression,3,JPEG quality 10,93.37,75,9.3,48621.0
+video,frame_loss,1,10% of frames lost; the picture freezes on the last frame received,96.65,50,,
+video,frame_loss,2,25% of frames lost; the picture freezes on the last frame received,94.32,57,,
+video,frame_loss,3,50% of frames lost; the picture freezes on the last frame received,87.31,154,,
+video,face_missing,1,no video at all (black frames),0.0,5531,0.0,48621.0

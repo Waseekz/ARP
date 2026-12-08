@@ -1,0 +1,12 @@
+modality,condition,level,setting,seq_frames,minutes
+audio,clean,0,original,1253877,3.1
+audio,background_noise,1,pink noise added at a speech-to-noise ratio of 20 dB,1253877,6.7
+audio,background_noise,2,pink noise added at a speech-to-noise ratio of 10 dB,1253877,5.8
+audio,background_noise,3,pink noise added at a speech-to-noise ratio of 0 dB,1253877,5.4
+audio,narrowband_codec,1,phone/VoIP channel: narrowband_8k,1253877,3.3
+audio,narrowband_codec,2,phone/VoIP channel: telephone_pstn_g711,1253877,3.6
+audio,narrowband_codec,3,phone/VoIP channel: voip_opus_6kbps,1253877,18.9
+audio,audio_packet_loss,1,5% of 40 ms audio packets lost (silence),1253877,3.1
+audio,audio_packet_loss,2,15% of 40 ms audio packets lost (silence),1253877,3.1
+audio,audio_packet_loss,3,30% of 40 ms audio packets lost (silence),1253877,3.3
+audio,voice_missing,1,no audio at all,1253877,17.6

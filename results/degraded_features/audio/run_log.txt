@@ -1,0 +1,31 @@
+
+==============================================================================
+Degraded test inputs (audio)
+started 2026-12-08 02:24:16 | command: python scripts/extract_degraded_features.py --modality audio
+git commit: a4206d4 (+uncommitted changes)
+==============================================================================
+[02:24:17] 5531 utterances, 11 conditions -> C:\Msc\ARP\Research project\Research project\data\processed\features\degraded
+[02:24:17] start audio/clean_L0: no damage (clean reference)
+[02:27:22] done  audio/clean_L0: seq_frames 1253877, minutes 3.1
+[02:27:22] start audio/background_noise_L1: pink noise added at a speech-to-noise ratio of 20 dB
+[02:34:02] done  audio/background_noise_L1: seq_frames 1253877, minutes 6.7
+[02:34:02] start audio/background_noise_L2: pink noise added at a speech-to-noise ratio of 10 dB
+[02:39:47] done  audio/background_noise_L2: seq_frames 1253877, minutes 5.8
+[02:39:47] start audio/background_noise_L3: pink noise added at a speech-to-noise ratio of 0 dB
+[02:45:10] done  audio/background_noise_L3: seq_frames 1253877, minutes 5.4
+[02:45:10] start audio/narrowband_codec_L1: phone/VoIP channel: narrowband_8k
+[02:48:27] done  audio/narrowband_codec_L1: seq_frames 1253877, minutes 3.3
+[02:48:27] start audio/narrowband_codec_L2: phone/VoIP channel: telephone_pstn_g711
+[02:52:00] done  audio/narrowband_codec_L2: seq_frames 1253877, minutes 3.6
+[02:52:00] start audio/narrowband_codec_L3: phone/VoIP channel: voip_opus_6kbps
+[03:10:53] done  audio/narrowband_codec_L3: seq_frames 1253877, minutes 18.9
+[03:10:53] start audio/audio_packet_loss_L1: 5% of 40 ms audio packets lost (silence)
+[03:14:01] done  audio/audio_packet_loss_L1: seq_frames 1253877, minutes 3.1
+[03:14:01] start audio/audio_packet_loss_L2: 15% of 40 ms audio packets lost (silence)
+[03:17:06] done  audio/audio_packet_loss_L2: seq_frames 1253877, minutes 3.1
+[03:17:06] start audio/audio_packet_loss_L3: 30% of 40 ms audio packets lost (silence)
+[03:20:26] done  audio/audio_packet_loss_L3: seq_frames 1253877, minutes 3.3
+[03:20:26] start audio/voice_missing_L1: no audio at all
+[03:38:01] done  audio/voice_missing_L1: seq_frames 1253877, minutes 17.6
+[03:38:01] RESULT all requested conditions done
+finished 2026-12-08 03:38:01 (73.7 min)

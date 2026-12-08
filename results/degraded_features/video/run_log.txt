@@ -1,0 +1,97 @@
+
+==============================================================================
+Degraded test inputs (video)
+started 2026-12-08 02:24:17 | command: python scripts/extract_degraded_features.py --modality video
+git commit: a4206d4 (+uncommitted changes)
+==============================================================================
+[02:24:18] 5531 utterances, 14 conditions -> C:\Msc\ARP\Research project\Research project\data\processed\features\degraded
+[02:24:18] start video/clean_L0: no damage (clean reference)
+[02:26:37]     dialog 25/151, 2.3 min
+[02:29:57]     dialog 50/151, 5.6 min
+[02:33:22]     dialog 75/151, 9.1 min
+[02:35:45]     dialog 100/151, 11.5 min
+[02:38:37]     dialog 125/151, 14.3 min
+[02:41:32]     dialog 150/151, 17.2 min
+[02:41:41] done  video/clean_L0: face_found_pct 97.9, utterances_without_face 49, minutes 17.4, frames 48621
+[02:41:41] start video/low_resolution_L1: picture sent at 0.50 of its size and enlarged back
+[02:43:51]     dialog 25/151, 2.2 min
+[02:46:02]     dialog 50/151, 4.4 min
+[02:48:33]     dialog 75/151, 6.9 min
+[02:50:53]     dialog 100/151, 9.2 min
+[02:53:01]     dialog 125/151, 11.3 min
+[02:55:08]     dialog 150/151, 13.5 min
+[02:55:13] done  video/low_resolution_L1: face_found_pct 96.76, utterances_without_face 60, minutes 13.5, frames 48621
+[02:55:13] start video/low_resolution_L2: picture sent at 0.33 of its size and enlarged back
+[02:56:58]     dialog 25/151, 1.7 min
+[02:59:10]     dialog 50/151, 3.9 min
+[03:01:06]     dialog 75/151, 5.9 min
+[03:03:21]     dialog 100/151, 8.1 min
+[03:05:12]     dialog 125/151, 10.0 min
+[03:07:19]     dialog 150/151, 12.1 min
+[03:07:26] done  video/low_resolution_L2: face_found_pct 93.87, utterances_without_face 91, minutes 12.2, frames 48621
+[03:07:26] start video/low_resolution_L3: picture sent at 0.20 of its size and enlarged back
+[03:09:02]     dialog 25/151, 1.6 min
+[03:10:36]     dialog 50/151, 3.2 min
+[03:12:36]     dialog 75/151, 5.2 min
+[03:14:35]     dialog 100/151, 7.1 min
+[03:16:30]     dialog 125/151, 9.1 min
+[03:18:35]     dialog 150/151, 11.1 min
+[03:18:41] done  video/low_resolution_L3: face_found_pct 62.52, utterances_without_face 806, minutes 11.3, frames 48621
+[03:18:41] start video/poor_lighting_L1: under-exposed: gamma 1.8, brightness x0.65
+[03:36:45]     dialog 25/151, 18.1 min
+[03:39:27]     dialog 50/151, 20.8 min
+[03:41:28]     dialog 75/151, 22.8 min
+[03:43:35]     dialog 100/151, 24.9 min
+[03:45:28]     dialog 125/151, 26.8 min
+[03:47:16]     dialog 150/151, 28.6 min
+[03:47:22] done  video/poor_lighting_L1: face_found_pct 96.72, utterances_without_face 61, minutes 28.7, frames 48621
+[03:47:22] start video/poor_lighting_L2: under-exposed: gamma 2.8, brightness x0.4
+[03:49:33]     dialog 25/151, 2.2 min
+[03:51:20]     dialog 50/151, 4.0 min
+[03:52:59]     dialog 75/151, 5.6 min
+[03:54:48]     dialog 100/151, 7.4 min
+[03:56:24]     dialog 125/151, 9.0 min
+[03:58:00]     dialog 150/151, 10.6 min
+[03:58:05] done  video/poor_lighting_L2: face_found_pct 81.13, utterances_without_face 453, minutes 10.7, frames 48621
+[03:58:05] start video/poor_lighting_L3: under-exposed: gamma 4.2, brightness x0.2
+[03:59:53]     dialog 25/151, 1.8 min
+[04:01:22]     dialog 50/151, 3.3 min
+[04:02:24]     dialog 75/151, 4.3 min
+[04:03:47]     dialog 100/151, 5.7 min
+[04:04:57]     dialog 125/151, 6.9 min
+[04:06:11]     dialog 150/151, 8.1 min
+[04:06:15] done  video/poor_lighting_L3: face_found_pct 47.41, utterances_without_face 2509, minutes 8.2, frames 48621
+[04:06:15] start video/video_compression_L1: JPEG quality 50
+[04:07:36]     dialog 25/151, 1.3 min
+[04:09:09]     dialog 50/151, 2.9 min
+[04:10:41]     dialog 75/151, 4.4 min
+[04:12:20]     dialog 100/151, 6.1 min
+[04:13:49]     dialog 125/151, 7.6 min
+[04:15:13]     dialog 150/151, 9.0 min
+[04:15:18] done  video/video_compression_L1: face_found_pct 97.6, utterances_without_face 49, minutes 9.0, frames 48621
+[04:15:18] start video/video_compression_L2: JPEG quality 25
+[04:16:43]     dialog 25/151, 1.4 min
+[04:18:18]     dialog 50/151, 3.0 min
+[04:19:57]     dialog 75/151, 4.7 min
+[04:21:33]     dialog 100/151, 6.3 min
+[04:23:00]     dialog 125/151, 7.7 min
+[04:24:30]     dialog 150/151, 9.2 min
+[04:24:35] done  video/video_compression_L2: face_found_pct 97.22, utterances_without_face 55, minutes 9.3, frames 48621
+[04:24:35] start video/video_compression_L3: JPEG quality 10
+[04:26:03]     dialog 25/151, 1.5 min
+[04:27:43]     dialog 50/151, 3.1 min
+[04:29:20]     dialog 75/151, 4.8 min
+[04:30:56]     dialog 100/151, 6.4 min
+[04:32:23]     dialog 125/151, 7.8 min
+[04:33:49]     dialog 150/151, 9.2 min
+[04:33:53] done  video/video_compression_L3: face_found_pct 93.37, utterances_without_face 75, minutes 9.3, frames 48621
+[04:33:53] start video/frame_loss_L1: 10% of frames lost; the picture freezes on the last frame received
+[04:33:54] done  video/frame_loss_L1: face_found_pct 96.65, utterances_without_face 50
+[04:33:54] start video/frame_loss_L2: 25% of frames lost; the picture freezes on the last frame received
+[04:33:55] done  video/frame_loss_L2: face_found_pct 94.32, utterances_without_face 57
+[04:33:55] start video/frame_loss_L3: 50% of frames lost; the picture freezes on the last frame received
+[04:33:56] done  video/frame_loss_L3: face_found_pct 87.31, utterances_without_face 154
+[04:33:56] start video/face_missing_L1: no video at all (black frames)
+[04:33:56] done  video/face_missing_L1: face_found_pct 0.0, utterances_without_face 5531, minutes 0.0, frames 48621
+[04:33:56] RESULT all requested conditions done
+finished 2026-12-08 04:33:56 (129.6 min)

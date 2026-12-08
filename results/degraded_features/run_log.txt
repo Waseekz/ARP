@@ -1,0 +1,34 @@
+
+==============================================================================
+Change of model inputs under each degradation (vs clean_L0)
+started 2026-12-08 04:35:07 | command: python scripts/summarise_degraded_features.py
+git commit: b862dd6 (+uncommitted changes)
+==============================================================================
+[04:35:25] modality         condition  level  complete_and_aligned  mean_abs_change  layer7_cosine_to_clean  face_found_pct  frozen_pct  utterances_without_face  pooled_embedding_cosine_to_clean  fer_top_label_same_pct  fer_probability_moved
+   audio             clean      0                  True           0.0000                   1.000             NaN         NaN                      NaN                               NaN                     NaN                    NaN
+   audio audio_packet_loss      1                  True           0.0179                   0.975             NaN         NaN                      NaN                               NaN                     NaN                    NaN
+   audio audio_packet_loss      2                  True           0.0353                   0.914             NaN         NaN                      NaN                               NaN                     NaN                    NaN
+   audio audio_packet_loss      3                  True           0.0519                   0.794             NaN         NaN                      NaN                               NaN                     NaN                    NaN
+   audio  background_noise      1                  True           0.0375                   0.878             NaN         NaN                      NaN                               NaN                     NaN                    NaN
+   audio  background_noise      2                  True           0.0585                   0.767             NaN         NaN                      NaN                               NaN                     NaN                    NaN
+   audio  background_noise      3                  True           0.0922                   0.613             NaN         NaN                      NaN                               NaN                     NaN                    NaN
+   audio  narrowband_codec      1                  True           0.0327                   0.928             NaN         NaN                      NaN                               NaN                     NaN                    NaN
+   audio  narrowband_codec      2                  True           0.0483                   0.839             NaN         NaN                      NaN                               NaN                     NaN                    NaN
+   audio  narrowband_codec      3                  True           0.0537                   0.804             NaN         NaN                      NaN                               NaN                     NaN                    NaN
+   audio     voice_missing      1                  True           0.1789                   0.276             NaN         NaN                      NaN                               NaN                     NaN                    NaN
+   video             clean      0                  True              NaN                     NaN           97.90        0.00                     49.0                             1.000                   100.0                  0.000
+   video      face_missing      1                  True              NaN                     NaN            0.00        0.00                   5531.0                               NaN                     NaN                    NaN
+   video        frame_loss      1                  True              NaN                     NaN           96.65       10.03                     50.0                             0.998                    96.5                  0.031
+   video        frame_loss      2                  True              NaN                     NaN           94.32       24.65                     57.0                             0.995                    91.1                  0.078
+   video        frame_loss      3                  True              NaN                     NaN           87.31       49.63                    154.0                             0.985                    81.6                  0.160
+   video    low_resolution      1                  True              NaN                     NaN           96.76        0.00                     60.0                             0.925                    57.6                  0.359
+   video    low_resolution      2                  True              NaN                     NaN           93.87        0.00                     91.0                             0.868                    44.5                  0.464
+   video    low_resolution      3                  True              NaN                     NaN           62.52        0.00                    806.0                             0.778                    41.2                  0.503
+   video     poor_lighting      1                  True              NaN                     NaN           96.72        0.00                     61.0                             0.932                    61.3                  0.332
+   video     poor_lighting      2                  True              NaN                     NaN           81.13        0.00                    453.0                             0.824                    42.7                  0.476
+   video     poor_lighting      3                  True              NaN                     NaN           47.41        0.00                   2509.0                             0.711                    24.4                  0.605
+   video video_compression      1                  True              NaN                     NaN           97.60        0.00                     49.0                             0.982                    67.3                  0.280
+   video video_compression      2                  True              NaN                     NaN           97.22        0.00                     55.0                             0.963                    57.0                  0.363
+   video video_compression      3                  True              NaN                     NaN           93.37        0.00                     75.0                             0.893                    32.7                  0.538
+[04:35:25] RESULT all files complete and aligned: True -> C:\Msc\ARP\Research project\Research project\results\degraded_features\feature_change_vs_clean.csv
+finished 2026-12-08 04:35:25 (0.3 min)

@@ -1,0 +1,26 @@
+modality,condition,level,setting,complete_and_aligned,mean_abs_change,layer7_cosine_to_clean,face_found_pct,frozen_pct,utterances_without_face,pooled_embedding_cosine_to_clean,fer_top_label_same_pct,fer_probability_moved
+audio,clean,0,original,True,0.0,1.0,,,,,,
+audio,audio_packet_loss,1,5% of 40 ms audio packets lost (silence),True,0.0179,0.975,,,,,,
+audio,audio_packet_loss,2,15% of 40 ms audio packets lost (silence),True,0.0353,0.914,,,,,,
+audio,audio_packet_loss,3,30% of 40 ms audio packets lost (silence),True,0.0519,0.794,,,,,,
+audio,background_noise,1,pink noise added at a speech-to-noise ratio of 20 dB,True,0.0375,0.878,,,,,,
+audio,background_noise,2,pink noise added at a speech-to-noise ratio of 10 dB,True,0.0585,0.767,,,,,,
+audio,background_noise,3,pink noise added at a speech-to-noise ratio of 0 dB,True,0.0922,0.613,,,,,,
+audio,narrowband_codec,1,phone/VoIP channel: narrowband_8k,True,0.0327,0.928,,,,,,
+audio,narrowband_codec,2,phone/VoIP channel: telephone_pstn_g711,True,0.0483,0.839,,,,,,
+audio,narrowband_codec,3,phone/VoIP channel: voip_opus_6kbps,True,0.0537,0.804,,,,,,
+audio,voice_missing,1,no audio at all,True,0.1789,0.276,,,,,,
+video,clean,0,original,True,,,97.9,0.0,49.0,1.0,100.0,0.0
+video,face_missing,1,no video at all (black frames),True,,,0.0,0.0,5531.0,,,
+video,frame_loss,1,10% of frames lost; the picture freezes on the last frame received,True,,,96.65,10.03,50.0,0.998,96.5,0.031
+video,frame_loss,2,25% of frames lost; the picture freezes on the last frame received,True,,,94.32,24.65,57.0,0.995,91.1,0.078
+video,frame_loss,3,50% of frames lost; the picture freezes on the last frame received,True,,,87.31,49.63,154.0,0.985,81.6,0.16
+video,low_resolution,1,picture sent at 0.50 of its size and enlarged back,True,,,96.76,0.0,60.0,0.925,57.6,0.359
+video,low_resolution,2,picture sent at 0.33 of its size and enlarged back,True,,,93.87,0.0,91.0,0.868,44.5,0.464
+video,low_resolution,3,picture sent at 0.20 of its size and enlarged back,True,,,62.52,0.0,806.0,0.778,41.2,0.503
+video,poor_lighting,1,"under-exposed: gamma 1.8, brightness x0.65",True,,,96.72,0.0,61.0,0.932,61.3,0.332
+video,poor_lighting,2,"under-exposed: gamma 2.8, brightness x0.4",True,,,81.13,0.0,453.0,0.824,42.7,0.476
+video,poor_lighting,3,"under-exposed: gamma 4.2, brightness x0.2",True,,,47.41,0.0,2509.0,0.711,24.4,0.605
+video,video_compression,1,JPEG quality 50,True,,,97.6,0.0,49.0,0.982,67.3,0.28
+video,video_compression,2,JPEG quality 25,True,,,97.22,0.0,55.0,0.963,57.0,0.363
+video,video_compression,3,JPEG quality 10,True,,,93.37,0.0,75.0,0.893,32.7,0.538

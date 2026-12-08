@@ -1,0 +1,18 @@
+{
+  "started": "2026-12-08 04:35:07",
+  "command": "python scripts/summarise_degraded_features.py",
+  "git_commit": "b862dd6 (+uncommitted changes)",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.4",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "settings": {
+    "source": "C:\\Msc\\ARP\\Research project\\Research project\\data\\processed\\features\\degraded",
+    "audio_layer": 7,
+    "reference": "clean_L0 of each modality"
+  }
+}

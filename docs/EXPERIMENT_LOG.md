@@ -359,6 +359,52 @@ condition is caused by the damage, not by the re-run pipeline.
 (`run_log.txt`, `config.json`, `condition_summary.csv` with face-found % per condition).
 A finished condition is skipped on restart, so an interrupted run can simply be started again.
 
+**Full run** (02:24-04:34): audio 11 files in 74 min, video 14 files in 130 min, no errors.
+Poor lighting L1 took 29 min instead of ~10 because it overlapped with the slowest audio
+conditions (Opus codec, voice missing); timing was normal again once audio finished.
+
+**Checks on the full run** (`scripts/summarise_degraded_features.py` ->
+`results/degraded_features/feature_change_vs_clean.csv`): all 25 files complete, finite and
+in the same utterance order. Audio clean_L0 equals the training features exactly (all 5,531).
+Video clean_L0 matches the original extraction on 99.93% of frames: 33 frames in 12
+utterances differ (1 frame's face no longer passes the 0.90 threshold). Box sizes are the same
+for most of them, so the cached picture itself differs slightly for those few frames
+(probably decoding). This is why damaged conditions are compared with clean_L0, not with
+the original features.
+
+**How much each condition changes the inputs** (1.000 = identical to clean):
+
+| Audio condition | L1 | L2 | L3 |
+|---|---|---|---|
+| Background noise (layer-7 cosine to clean) | 0.878 | 0.767 | 0.613 |
+| Phone / codec channel | 0.928 | 0.839 | 0.804 |
+| Packet loss | 0.975 | 0.914 | 0.794 |
+| Voice missing | 0.276 | | |
+
+| Video condition | Face found L1 / L2 / L3 (clean 97.9%) | Top FER expression unchanged L1 / L2 / L3 |
+|---|---|---|
+| Low resolution | 96.8 / 93.9 / 62.5% | 57.6 / 44.5 / 41.2% |
+| Poor lighting | 96.7 / 81.1 / 47.4% | 61.3 / 42.7 / 24.4% |
+| Video compression | 97.6 / 97.2 / 93.4% | 67.3 / 57.0 / 32.7% |
+| Frame loss (frozen 10 / 25 / 50%) | 96.7 / 94.3 / 87.3% | 96.5 / 91.1 / 81.6% |
+| Face missing | 0% | - |
+
+**Observations.**
+1. Mild background noise (20 dB) changes the voice features more than a narrowband phone
+   line, so noise is likely the harder audio condition.
+2. **The face encoder is fragile even when the face is still found.** JPEG quality 50 changes
+   pixels by only ~3 grey levels on average, yet the top expression changes on a third of
+   frames; half-resolution changes it on 42%. Clean predictions are fairly confident (mean
+   top probability 0.71), so this is not just noise around a tie. A likely reason: FER2013
+   training never showed compressed or rescaled faces. Two consequences: (a) face-only
+   accuracy should drop sharply under mild video damage, which the degraded test will show;
+   (b) face-found rate alone is not a good reliability signal for fusion; image quality
+   cues (sharpness, brightness) are also needed. Training the face encoder with compression
+   and scaling augmentation is a possible fix (to discuss; not done, as it changes the
+   encoder all results use).
+3. Frame loss barely changes pooled features (cosine 0.985 at 50% loss), because a frozen
+   frame is still a real face of the same person a moment earlier. Expect a small effect.
+
 ---
 
 ## Open issues and limitations (to discuss)
