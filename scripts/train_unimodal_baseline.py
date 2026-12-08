@@ -14,6 +14,7 @@ writes to results/<voice|face>_baseline/<feature>/:
 Usage:
   python scripts/train_unimodal_baseline.py --features wav2vec2 egemaps
   python scripts/train_unimodal_baseline.py --features face_resnet50 face_ferprobs
+  python scripts/train_unimodal_baseline.py --features wav2vec2 --val-protocol random   # old protocol
 """
 
 from __future__ import annotations
@@ -29,7 +30,8 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.data.iemocap import CLASSES_4, iter_loso_folds, verify_no_speaker_leakage  # noqa: E402
+from src.data.iemocap import (CLASSES_4, iter_loso_folds, select_validation_speakers,  # noqa: E402
+                              verify_no_speaker_leakage)
 from src.evaluation.metrics import classification_metrics  # noqa: E402
 from src.training.pooled_classifier import TrainConfig, train_eval_fold  # noqa: E402
 from src.utils.config import load_experiment_config, load_paths  # noqa: E402
@@ -58,14 +60,22 @@ def load_aligned(meta: pd.DataFrame, npz_path: Path) -> np.ndarray:
     return data["features"][[pos[u] for u in meta["utterance_id"]]]
 
 
-def run(feature: str, meta: pd.DataFrame, seeds: list[int], paths: dict, cfg: TrainConfig) -> dict:
+VAL_PROTOCOLS = {
+    "speaker": "2 held-out training speakers (1 female, 1 male, different sessions) as validation",
+    "random": "10% class-stratified random split of the training sessions as validation (pre-2026-12-08)",
+}
+
+
+def run(feature: str, meta: pd.DataFrame, seeds: list[int], paths: dict, cfg: TrainConfig,
+        val_protocol: str = "speaker") -> dict:
     fname, group, desc = FEATURES[feature]
-    out_dir = paths["results_dir"] / group / feature
+    out_dir = paths["results_dir"] / group / (feature if val_protocol == "speaker" else f"{feature}__random_val")
     log = RunLog(out_dir, f"IEMOCAP 4-class LOSO baseline: {feature} ({desc})")
     x_all = load_aligned(meta, paths["processed_dir"] / "features" / fname)
     log.save_config({"feature": feature, "feature_file": fname, "description": desc,
                      "feature_shape": list(x_all.shape), "seeds": seeds, "train_config": cfg.__dict__,
-                     "protocol": "5-fold LOSO; 10% stratified val from the 4 training sessions; "
+                     "val_protocol": val_protocol,
+                     "protocol": f"5-fold LOSO; {VAL_PROTOCOLS[val_protocol]}; "
                                  "early stopping on val UA; class-weighted CE"})
     log(f"features {x_all.shape} | {len(meta)} utterances | seeds {seeds}")
 
@@ -76,13 +86,19 @@ def run(feature: str, meta: pd.DataFrame, seeds: list[int], paths: dict, cfg: Tr
             tr_idx = meta.index[meta["session"] != test_session].to_numpy()
             te_idx = meta.index[meta["session"] == test_session].to_numpy()
             assert set(meta.loc[tr_idx, "speaker_id"]).isdisjoint(meta.loc[te_idx, "speaker_id"])
+            val_mask, val_speakers = None, []
+            if val_protocol == "speaker":
+                val_speakers = select_validation_speakers(
+                    sorted(meta.loc[tr_idx, "session"].unique()), seed, test_session)
+                val_mask = meta.loc[tr_idx, "speaker_id"].isin(val_speakers).to_numpy()
             res = train_eval_fold(
                 x_all[tr_idx], meta.loc[tr_idx, "label_id"].to_numpy(),
                 x_all[te_idx], meta.loc[te_idx, "label_id"].to_numpy(),
-                num_classes=len(CLASSES_4), seed=seed, cfg=cfg,
+                num_classes=len(CLASSES_4), seed=seed, cfg=cfg, val_mask=val_mask,
             )
             m = res["metrics"]
             fold_rows.append({"seed": seed, "test_session": test_session,
+                              "val_speakers": "+".join(val_speakers) or "random 10%",
                               **{k: m[k] for k in METRICS}, "val_ua": res["val_ua"],
                               "best_epoch": res["best_epoch"], "epochs_run": len(res["history"]),
                               "n_train": res["n_train"], "n_val": res["n_val"], "n_test": m["n"]})
@@ -99,7 +115,8 @@ def run(feature: str, meta: pd.DataFrame, seeds: list[int], paths: dict, cfg: Tr
             pred_frames.append(pf)
             weight_rows.append({"seed": seed, "test_session": test_session,
                                 **{f"layer_{i}": float(w) for i, w in enumerate(res["layer_weights"])}})
-            log(f"seed {seed} | test Ses{test_session} | WA {m['wa']:.3f} UA {m['ua']:.3f} "
+            log(f"seed {seed} | test Ses{test_session} | val {'+'.join(val_speakers) or 'random'} | "
+                f"WA {m['wa']:.3f} UA {m['ua']:.3f} "
                 f"F1 {m['macro_f1']:.3f} | val UA {res['val_ua']:.3f} | best epoch {res['best_epoch']} "
                 f"of {len(res['history'])} | {time.time() - t0:.0f}s")
 
@@ -121,7 +138,9 @@ def run(feature: str, meta: pd.DataFrame, seeds: list[int], paths: dict, cfg: Tr
     summary = {
         "feature": feature,
         "description": desc,
-        "protocol": "IEMOCAP 4-class (exc->hap), 5-fold LOSO, 10% stratified val from training sessions",
+        "protocol": f"IEMOCAP 4-class (exc->hap), 5-fold LOSO; {VAL_PROTOCOLS[val_protocol]}",
+        "val_protocol": val_protocol,
+        "val_test_ua_gap": float(folds["val_ua"].mean() - folds["ua"].mean()),
         "seeds": seeds,
         "n_utterances": int(len(meta)),
         "fold_mean": {k: float(folds[k].mean()) for k in METRICS},
@@ -148,6 +167,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--features", nargs="+", choices=list(FEATURES), required=True)
     ap.add_argument("--seeds", nargs="+", type=int, default=None)
+    ap.add_argument("--val-protocol", choices=list(VAL_PROTOCOLS), default="speaker",
+                    help="how the early-stopping validation set is chosen (default: held-out speakers)")
     args = ap.parse_args()
 
     paths = load_paths()
@@ -156,7 +177,7 @@ def main() -> None:
     leak = verify_no_speaker_leakage(meta)
     print(f"{len(meta)} utterances, LOSO leakage check passed: {leak['passed']}", flush=True)
     for feature in args.features:
-        run(feature, meta, seeds, paths, TrainConfig())
+        run(feature, meta, seeds, paths, TrainConfig(), args.val_protocol)
 
 
 if __name__ == "__main__":

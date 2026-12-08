@@ -46,11 +46,14 @@ results/        One folder per step: run_log.txt, config.json, training_history.
 | 8. Figures | `python scripts/plot_results.py` | `results/figures/` |
 
 ### Results so far (IEMOCAP 4-class, 5-fold leave-one-session-out, 3 seeds)
+Validation for early stopping uses two held-out training speakers (one female, one male), so
+validation, like the test, contains only unseen people (see docs/EXPERIMENT_LOG.md, 2026-12-08).
+
 | Model | UA | WA | Macro-F1 |
 |---|---|---|---|
-| Voice: wav2vec 2.0 (frozen) | 66.5 | 65.3 | 65.3 |
-| Voice: eGeMAPS | 57.7 | 54.2 | 53.7 |
-| Face: ResNet-50 fine-tuned on FER2013 | 45.8 | 47.4 | 44.9 |
+| Voice: wav2vec 2.0 (frozen) | 66.6 | 65.6 | 65.7 |
+| Voice: eGeMAPS | 57.2 | 53.7 | 53.1 |
+| Face: ResNet-50 fine-tuned on FER2013 | 46.5 | 48.6 | 46.0 |
 
 Face encoder on FER2013 PrivateTest: 73.0% accuracy (71.0% on the de-duplicated subset).
 

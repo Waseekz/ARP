@@ -1,10 +1,10 @@
 {
-  "started": "2026-12-05 02:50:54",
-  "command": "python scripts/train_unimodal_baseline.py --features wav2vec2 egemaps",
-  "git_commit": "5d46066 (+uncommitted changes)",
+  "started": "2026-12-08 01:50:07",
+  "command": "python scripts/train_unimodal_baseline.py --features face_resnet50 face_ferprobs wav2vec2 egemaps",
+  "git_commit": "45b6488 (+uncommitted changes)",
   "environment": {
     "python": "3.12.10",
-    "platform": "Windows-11-10.0.26200-SP0",
+    "platform": "Windows-11-10.0.26300-SP0",
     "numpy": "2.5.4",
     "torch": "2.11.0+cu128",
     "cuda": "12.8",
@@ -34,6 +34,7 @@
       "patience": 12,
       "val_fraction": 0.1
     },
-    "protocol": "5-fold LOSO; 10% stratified val from the 4 training sessions; early stopping on val UA; class-weighted CE"
+    "val_protocol": "speaker",
+    "protocol": "5-fold LOSO; 2 held-out training speakers (1 female, 1 male, different sessions) as validation; early stopping on val UA; class-weighted CE"
   }
 }

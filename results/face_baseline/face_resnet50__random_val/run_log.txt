@@ -1,0 +1,48 @@
+
+==============================================================================
+IEMOCAP 4-class LOSO baseline: face_resnet50 (FER2013-fine-tuned ResNet-50 frame embeddings, mean+std pooled over frames)
+started 2026-12-05 03:55:51 | command: python scripts/train_unimodal_baseline.py --features face_resnet50
+git commit: 5d46066 (+uncommitted changes)
+==============================================================================
+[03:55:53] features (5531, 1, 4096) | 5531 utterances | seeds [42, 123, 2026]
+[03:55:59] seed 42 | test Ses1 | WA 0.571 UA 0.532 F1 0.537 | val UA 0.637 | best epoch 20 of 33 | 6s
+[03:56:04] seed 42 | test Ses2 | WA 0.450 UA 0.467 F1 0.444 | val UA 0.644 | best epoch 29 of 42 | 5s
+[03:56:07] seed 42 | test Ses3 | WA 0.461 UA 0.462 F1 0.457 | val UA 0.692 | best epoch 13 of 26 | 3s
+[03:56:11] seed 42 | test Ses4 | WA 0.403 UA 0.373 F1 0.369 | val UA 0.647 | best epoch 19 of 32 | 4s
+[03:56:14] seed 42 | test Ses5 | WA 0.448 UA 0.414 F1 0.409 | val UA 0.645 | best epoch 16 of 29 | 3s
+[03:56:18] seed 123 | test Ses1 | WA 0.563 UA 0.512 F1 0.509 | val UA 0.676 | best epoch 21 of 34 | 4s
+[03:56:22] seed 123 | test Ses2 | WA 0.473 UA 0.472 F1 0.461 | val UA 0.668 | best epoch 20 of 33 | 4s
+[03:56:27] seed 123 | test Ses3 | WA 0.424 UA 0.432 F1 0.409 | val UA 0.694 | best epoch 27 of 40 | 4s
+[03:56:34] seed 123 | test Ses4 | WA 0.381 UA 0.379 F1 0.363 | val UA 0.668 | best epoch 51 of 64 | 7s
+[03:56:38] seed 123 | test Ses5 | WA 0.475 UA 0.448 F1 0.433 | val UA 0.643 | best epoch 18 of 31 | 4s
+[03:56:41] seed 2026 | test Ses1 | WA 0.571 UA 0.535 F1 0.534 | val UA 0.682 | best epoch 16 of 29 | 3s
+[03:56:44] seed 2026 | test Ses2 | WA 0.501 UA 0.495 F1 0.485 | val UA 0.688 | best epoch 12 of 25 | 3s
+[03:56:49] seed 2026 | test Ses3 | WA 0.485 UA 0.488 F1 0.477 | val UA 0.654 | best epoch 28 of 41 | 5s
+[03:56:52] seed 2026 | test Ses4 | WA 0.415 UA 0.409 F1 0.403 | val UA 0.643 | best epoch 9 of 22 | 3s
+[03:56:57] seed 2026 | test Ses5 | WA 0.486 UA 0.448 F1 0.446 | val UA 0.644 | best epoch 30 of 43 | 5s
+[03:56:57] RESULT face_resnet50: WA 0.474+/-0.059  UA 0.458+/-0.051  macro-F1 0.449+/-0.054  -> C:\Msc\ARP\Research project\Research project\results\face_baseline\face_resnet50
+finished 2026-12-05 03:56:57 (1.1 min)
+
+==============================================================================
+IEMOCAP 4-class LOSO baseline: face_resnet50 (FER2013-fine-tuned ResNet-50 frame embeddings, mean+std pooled over frames)
+started 2026-12-05 03:59:54 | command: python scripts/train_unimodal_baseline.py --features face_resnet50
+git commit: 5d46066 (+uncommitted changes)
+==============================================================================
+[03:59:56] features (5531, 1, 4096) | 5531 utterances | seeds [42, 123, 2026]
+[04:00:02] seed 42 | test Ses1 | WA 0.571 UA 0.532 F1 0.537 | val UA 0.637 | best epoch 20 of 33 | 6s
+[04:00:08] seed 42 | test Ses2 | WA 0.450 UA 0.467 F1 0.444 | val UA 0.644 | best epoch 29 of 42 | 5s
+[04:00:11] seed 42 | test Ses3 | WA 0.461 UA 0.462 F1 0.457 | val UA 0.692 | best epoch 13 of 26 | 3s
+[04:00:15] seed 42 | test Ses4 | WA 0.403 UA 0.373 F1 0.369 | val UA 0.647 | best epoch 19 of 32 | 4s
+[04:00:18] seed 42 | test Ses5 | WA 0.448 UA 0.414 F1 0.409 | val UA 0.645 | best epoch 16 of 29 | 3s
+[04:00:22] seed 123 | test Ses1 | WA 0.563 UA 0.512 F1 0.509 | val UA 0.676 | best epoch 21 of 34 | 4s
+[04:00:26] seed 123 | test Ses2 | WA 0.473 UA 0.472 F1 0.461 | val UA 0.668 | best epoch 20 of 33 | 4s
+[04:00:31] seed 123 | test Ses3 | WA 0.424 UA 0.432 F1 0.409 | val UA 0.694 | best epoch 27 of 40 | 5s
+[04:00:38] seed 123 | test Ses4 | WA 0.381 UA 0.379 F1 0.363 | val UA 0.668 | best epoch 51 of 64 | 8s
+[04:00:42] seed 123 | test Ses5 | WA 0.475 UA 0.448 F1 0.433 | val UA 0.643 | best epoch 18 of 31 | 4s
+[04:00:46] seed 2026 | test Ses1 | WA 0.571 UA 0.535 F1 0.534 | val UA 0.682 | best epoch 16 of 29 | 3s
+[04:00:49] seed 2026 | test Ses2 | WA 0.501 UA 0.495 F1 0.485 | val UA 0.688 | best epoch 12 of 25 | 3s
+[04:00:54] seed 2026 | test Ses3 | WA 0.485 UA 0.488 F1 0.477 | val UA 0.654 | best epoch 28 of 41 | 5s
+[04:00:56] seed 2026 | test Ses4 | WA 0.415 UA 0.409 F1 0.403 | val UA 0.643 | best epoch 9 of 22 | 3s
+[04:01:01] seed 2026 | test Ses5 | WA 0.486 UA 0.448 F1 0.446 | val UA 0.644 | best epoch 30 of 43 | 5s
+[04:01:01] RESULT face_resnet50: WA 0.474+/-0.059  UA 0.458+/-0.051  macro-F1 0.449+/-0.054  -> C:\Msc\ARP\Research project\Research project\results\face_baseline\face_resnet50
+finished 2026-12-05 04:01:01 (1.1 min)

@@ -3,6 +3,7 @@
 Reads only the run records in results/ (no datasets needed), so the figures can be
 regenerated any time after a run:
   fer_training_curves.png     face encoder: train vs PublicTest accuracy, and train loss, per epoch
+  fer_confusion.png           face encoder: 7-class confusion matrix on FER2013 PrivateTest (%)
   baseline_ua_by_session.png  unimodal baselines: UA per held-out session (mean of 3 seeds)
   baseline_confusions.png     unimodal baselines: row-normalised confusion matrices (%)
   wav2vec2_layer_weights.png  learned wav2vec 2.0 layer mix (mean over 15 fold-runs)
@@ -69,6 +70,36 @@ def fer_curves(res: Path, out: Path) -> None:
     b.plot(h["epoch"], h["train_loss"], color=SERIES[0], lw=2, marker="o", ms=4)
     b.set(title="Training loss (label-smoothed cross-entropy)", xlabel="Epoch", ylabel="Loss")
     fig.savefig(out / "fer_training_curves.png")
+    plt.close(fig)
+
+
+def fer_confusion(res: Path, out: Path) -> None:
+    path = res / "face_encoder" / "test_metrics.json"
+    if not path.exists():
+        return
+    t = json.loads(path.read_text())
+    pt = t["private_test_official"]
+    classes = t["classes"]
+    cm = np.array(pt["confusion (rows=true, cols=pred)"], dtype=float)
+    pct = cm / cm.sum(axis=1, keepdims=True) * 100
+    n = len(classes)
+    fig, ax = plt.subplots(figsize=(5.6, 5.0))
+    ax.imshow(pct, cmap=BLUE_RAMP, vmin=0, vmax=100)
+    for r in range(n):
+        for c in range(n):
+            ax.text(c, r, f"{pct[r, c]:.0f}", ha="center", va="center", fontsize=9,
+                    color="#ffffff" if pct[r, c] > 55 else INK)
+    ylabels = [f"{name} (n={int(cm[i].sum())})" for i, name in enumerate(classes)]
+    ax.set(title=f"Face encoder on FER2013 PrivateTest, % of each true class\n"
+                 f"accuracy {pt['wa'] * 100:.1f}%, macro-F1 {pt['macro_f1'] * 100:.1f}% "
+                 f"(best epoch {t['best_epoch']})",
+           xticks=range(n), yticks=range(n), xticklabels=classes, yticklabels=ylabels,
+           xlabel="Predicted", ylabel="True class")
+    ax.tick_params(axis="x", labelrotation=30)
+    ax.grid(False)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    fig.savefig(out / "fer_confusion.png")
     plt.close(fig)
 
 
@@ -153,7 +184,7 @@ def main() -> None:
     res = load_paths()["results_dir"]
     out = res / "figures"
     out.mkdir(parents=True, exist_ok=True)
-    for fn in (fer_curves, ua_by_session, confusions, layer_weights):
+    for fn in (fer_curves, fer_confusion, ua_by_session, confusions, layer_weights):
         fn(res, out)
     print("figures:", sorted(p.name for p in out.glob("*.png")))
 

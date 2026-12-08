@@ -57,5 +57,36 @@ class TestVoicePipeline(unittest.TestCase):
         self.assertEqual(res["n_train"] + res["n_val"], 400)
 
 
+    def test_fold_trainer_uses_given_validation_rows(self) -> None:
+        rng = np.random.default_rng(1)
+        x, y = rng.normal(size=(200, 1, 8)), rng.integers(0, 4, size=200)
+        mask = np.zeros(200, dtype=bool)
+        mask[:30] = True
+        res = train_eval_fold(x, y, x[:10], y[:10], num_classes=4, seed=0,
+                              cfg=TrainConfig(max_epochs=2, patience=1), device="cpu", val_mask=mask)
+        self.assertEqual((res["n_train"], res["n_val"]), (170, 30))
+        with self.assertRaises(ValueError):
+            train_eval_fold(x, y, x[:10], y[:10], num_classes=4, seed=0, device="cpu",
+                            val_mask=np.ones(200, dtype=bool))
+
+    def test_validation_speakers_are_held_out_and_balanced(self) -> None:
+        from src.data.iemocap import select_validation_speakers
+
+        seen = set()
+        for test_session in range(1, 6):
+            train_sessions = [s for s in range(1, 6) if s != test_session]
+            for seed in (42, 123, 2026):
+                spk = select_validation_speakers(train_sessions, seed, test_session)
+                self.assertEqual(spk, select_validation_speakers(train_sessions, seed, test_session))
+                (f, m) = spk
+                self.assertTrue(f.endswith("_F") and m.endswith("_M"))
+                self.assertNotEqual(f[:5], m[:5])                     # different sessions
+                self.assertNotIn(f"Ses{test_session:02d}", f + m)     # never the test session
+                seen.add(tuple(spk))
+        self.assertGreater(len(seen), 5)                              # seeds/folds vary the choice
+        with self.assertRaises(ValueError):
+            select_validation_speakers([1, 2, 3, 4], 42, test_session=1)
+
+
 if __name__ == "__main__":
     unittest.main()

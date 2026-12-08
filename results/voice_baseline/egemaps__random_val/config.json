@@ -1,0 +1,38 @@
+{
+  "started": "2026-12-05 02:57:26",
+  "command": "python scripts/train_unimodal_baseline.py --features wav2vec2 egemaps",
+  "git_commit": "5d46066 (+uncommitted changes)",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.4",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "settings": {
+    "feature": "egemaps",
+    "feature_file": "iemocap_egemaps_v02.npz",
+    "description": "openSMILE eGeMAPSv02 functionals (88)",
+    "feature_shape": [
+      5531,
+      88
+    ],
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "train_config": {
+      "hidden_dim": 256,
+      "dropout": 0.3,
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "batch_size": 64,
+      "max_epochs": 100,
+      "patience": 12,
+      "val_fraction": 0.1
+    },
+    "protocol": "5-fold LOSO; 10% stratified val from the 4 training sessions; early stopping on val UA; class-weighted CE"
+  }
+}

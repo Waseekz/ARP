@@ -1,0 +1,96 @@
+{
+  "feature": "egemaps",
+  "description": "openSMILE eGeMAPSv02 functionals (88)",
+  "protocol": "IEMOCAP 4-class (exc->hap), 5-fold LOSO, 10% stratified val from training sessions",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "n_utterances": 5531,
+  "fold_mean": {
+    "wa": 0.5419448500783969,
+    "ua": 0.576529382397942,
+    "macro_f1": 0.5370875683902806,
+    "weighted_f1": 0.5203851830995458
+  },
+  "fold_std": {
+    "wa": 0.03876254105597364,
+    "ua": 0.030422061926750017,
+    "macro_f1": 0.048170293100644725,
+    "weighted_f1": 0.060258489446977
+  },
+  "seed_std_of_fold_mean": {
+    "wa": 0.0018608965785496033,
+    "ua": 0.000903803705108951,
+    "macro_f1": 0.0021206189514956166,
+    "weighted_f1": 0.0015212291077169734
+  },
+  "pooled_mean_over_seeds": {
+    "wa": 0.5410715361899596,
+    "ua": 0.5761379965327965,
+    "macro_f1": 0.5456488151779001,
+    "weighted_f1": 0.528960843250102
+  },
+  "per_class_recall_pooled": {
+    "neutral": 0.4217,
+    "happy": 0.3955,
+    "angry": 0.6875,
+    "sad": 0.7998
+  },
+  "confusion_pooled_first_seed": {
+    "rows=true, cols=pred": [
+      "neutral",
+      "happy",
+      "angry",
+      "sad"
+    ],
+    "matrix": [
+      [
+        758,
+        325,
+        122,
+        503
+      ],
+      [
+        377,
+        635,
+        388,
+        236
+      ],
+      [
+        126,
+        186,
+        731,
+        60
+      ],
+      [
+        133,
+        45,
+        39,
+        867
+      ]
+    ]
+  },
+  "ua_by_speaker_gender": {
+    "F": 0.5918423688072575,
+    "M": 0.557939226843919
+  },
+  "per_session_ua": {
+    "1": 0.5638,
+    "2": 0.6225,
+    "3": 0.5337,
+    "4": 0.576,
+    "5": 0.5866
+  },
+  "train_config": {
+    "hidden_dim": 256,
+    "dropout": 0.3,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "batch_size": 64,
+    "max_epochs": 100,
+    "patience": 12,
+    "val_fraction": 0.1
+  }
+}

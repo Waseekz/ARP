@@ -3,8 +3,11 @@
 Protocol (kept identical for every feature set so comparisons are fair):
   * the test session is never seen: standardisation statistics, early stopping and
     class weights all come from the four training sessions only;
-  * 10 % of the training sessions (stratified by class) is held out for early
-    stopping on validation UA;
+  * a validation set drawn from the training sessions picks the stopping epoch (early
+    stopping on validation UA). Default since 2026-12-08: the caller passes ``val_mask``
+    selecting two held-out *speakers* (one female, one male), so validation, like the
+    test, contains only people the model never trained on. Without ``val_mask`` a 10 %
+    class-stratified random split is used (the original protocol, kept for comparison);
   * class-weighted cross-entropy, AdamW, best-validation checkpoint restored.
 """
 
@@ -41,16 +44,24 @@ def _as_layers(x: np.ndarray) -> np.ndarray:
 
 def train_eval_fold(x_train: np.ndarray, y_train: np.ndarray, x_test: np.ndarray,
                     y_test: np.ndarray, num_classes: int, seed: int,
-                    cfg: TrainConfig | None = None, device: str | None = None) -> dict:
+                    cfg: TrainConfig | None = None, device: str | None = None,
+                    val_mask: np.ndarray | None = None) -> dict:
+    """``val_mask``: boolean array over the training rows marking the validation rows."""
     cfg = cfg or TrainConfig()
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     set_seed(seed)
 
     x_train = _as_layers(x_train).astype(np.float32)
     x_test = _as_layers(x_test).astype(np.float32)
-    idx_tr, idx_val = train_test_split(
-        np.arange(len(y_train)), test_size=cfg.val_fraction, stratify=y_train, random_state=seed
-    )
+    if val_mask is not None:
+        val_mask = np.asarray(val_mask, dtype=bool)
+        if val_mask.shape != (len(y_train),) or val_mask.all() or not val_mask.any():
+            raise ValueError("val_mask must mark some, but not all, training rows")
+        idx_tr, idx_val = np.where(~val_mask)[0], np.where(val_mask)[0]
+    else:
+        idx_tr, idx_val = train_test_split(
+            np.arange(len(y_train)), test_size=cfg.val_fraction, stratify=y_train, random_state=seed
+        )
 
     mu = x_train[idx_tr].mean(axis=0, keepdims=True)
     sd = x_train[idx_tr].std(axis=0, keepdims=True) + 1e-6

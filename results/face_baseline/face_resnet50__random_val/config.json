@@ -1,0 +1,39 @@
+{
+  "started": "2026-12-05 03:59:54",
+  "command": "python scripts/train_unimodal_baseline.py --features face_resnet50",
+  "git_commit": "5d46066 (+uncommitted changes)",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.4",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "settings": {
+    "feature": "face_resnet50",
+    "feature_file": "iemocap_face_resnet50_pooled.npz",
+    "description": "FER2013-fine-tuned ResNet-50 frame embeddings, mean+std pooled over frames",
+    "feature_shape": [
+      5531,
+      1,
+      4096
+    ],
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "train_config": {
+      "hidden_dim": 256,
+      "dropout": 0.3,
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "batch_size": 64,
+      "max_epochs": 100,
+      "patience": 12,
+      "val_fraction": 0.1
+    },
+    "protocol": "5-fold LOSO; 10% stratified val from the 4 training sessions; early stopping on val UA; class-weighted CE"
+  }
+}

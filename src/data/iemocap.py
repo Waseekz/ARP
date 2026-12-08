@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 from typing import Iterator
 
+import numpy as np
 import pandas as pd
 
 # Matches standard IEMOCAP EmoEvaluation header lines:
@@ -166,6 +167,20 @@ def iter_loso_folds(df: pd.DataFrame) -> Iterator[tuple[int, pd.DataFrame, pd.Da
         train_df = df[df["session"] != test_session].copy().reset_index(drop=True)
         test_df = df[df["session"] == test_session].copy().reset_index(drop=True)
         yield int(test_session), train_df, test_df
+
+
+def select_validation_speakers(train_sessions: list[int], seed: int, test_session: int) -> list[str]:
+    """Pick two validation speakers from the training sessions: one female, one male,
+    from two different sessions, so validation is speaker-independent and gender-balanced.
+
+    Deterministic for a given (seed, test_session); different seeds pick different speakers.
+    """
+    sessions = sorted(int(s) for s in train_sessions)
+    if test_session in sessions or len(sessions) < 2:
+        raise ValueError(f"need >= 2 training sessions excluding the test session, got {sessions}")
+    rng = np.random.default_rng([seed, test_session])
+    s_female, s_male = rng.choice(sessions, size=2, replace=False)
+    return [f"Ses{int(s_female):02d}_F", f"Ses{int(s_male):02d}_M"]
 
 
 def verify_no_speaker_leakage(df: pd.DataFrame) -> dict[str, int | bool]:

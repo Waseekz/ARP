@@ -16,6 +16,7 @@ back to a log and re-run.
 | Exact settings, command, git commit, versions, GPU | `results/<step>/config.json` | yes |
 | Per-epoch training curves | `results/<step>/training_history.csv` | yes |
 | Final metrics | `results/<step>/summary.json`, `fold_metrics.csv`, `test_metrics.json` | yes |
+| Superseded baseline runs (random validation, before 2026-12-08) | `results/*_baseline/<feature>__random_val/` | yes |
 | Per-utterance predictions (contain IEMOCAP labels) | `results/<step>/predictions.csv` | **no** (licence) |
 | Model checkpoints (~95 MB) | `results/face_encoder/checkpoints/` | **no** (size) |
 | Raw datasets, extracted features | `data/raw/`, `data/processed/` | **no** (licence, size) |
@@ -219,6 +220,49 @@ classes. IEMOCAP angry utterances look mostly neutral or sad to the face model (
   A per-speaker (per-client) feature normalisation is a candidate remedy (see open issues).
 - Weakest test session: 4 (38.7% UA). UA by gender: female 48.7%, male 42.3%.
 - A re-run on the regenerated feature file reproduced every metric exactly.
+
+---
+
+## 2026-12-08: Validation protocol changed to held-out speakers
+
+**Why.** Until now the early-stopping validation set was a random 10% of the training
+sessions, so it contained *the same actors* the model was trained on. Validation scores were
+therefore much higher than test scores (test actors are always unseen), worst for the face
+(66% vs 46%), and the stopping epoch was chosen on a task easier than the real one. All later
+models (fusion, degradation tests) reuse this training code, so this was fixed first.
+
+**Change** (`select_validation_speakers` in `src/data/iemocap.py`; `val_mask` in
+`src/training/pooled_classifier.py`). In every fold, **two speakers from the four training
+sessions are held out as validation: one female and one male, from two different sessions**
+(about 1,000 utterances). They are chosen deterministically from the seed and test session,
+so different seeds use different validation speakers. The test session is untouched. The
+validation speakers of every run are listed in the `val_speakers` column of
+`fold_metrics.csv`. Unit tests check that the two speakers are one female and one male, from
+different sessions, never from the test session, and reproducible.
+
+**Results.** Same features, classifier, folds and seeds; only the validation set differs.
+Mean over 15 fold-runs. The old runs are kept in `results/*/<feature>__random_val/`.
+
+| Model | Test UA, random val | **Test UA, speaker val** | Val-test gap, random val | **Val-test gap, speaker val** | Mean best epoch (random -> speaker) |
+|---|---|---|---|---|---|
+| Voice: wav2vec 2.0 | 66.5 +/- 2.7 | **66.6 +/- 3.5** | 10.9 | **2.4** | 16.8 -> 14.7 |
+| Voice: eGeMAPS | 57.7 +/- 3.0 | **57.2 +/- 3.1** | 7.3 | **1.5** | 18.0 -> 12.4 |
+| Face: ResNet-50 embedding | 45.8 +/- 5.1 | **46.5 +/- 3.9** | 20.4 | **2.6** | 21.9 -> 4.0 |
+| Face: 7 FER probabilities | 43.8 +/- 4.4 | **43.1 +/- 4.3** | 5.1 | **2.2** | 16.2 -> 11.8 |
+
+**Interpretation.**
+- Test accuracy changes by less than 1 UA point for every model (within seed-to-seed noise), so
+  the earlier conclusions stand: voice is about 66.6 UA and face about 46.5 UA, and they are
+  complementary.
+- **The validation score is now an honest estimate of performance on new people**: it lies
+  within about 2 UA points of the test score (it was up to 20 points too optimistic). This makes
+  validation trustworthy for choosing epochs and settings of the fusion models.
+- For the face embedding, the best epoch dropped from about 22 to about 4. Under the old protocol
+  the model kept training while it learned to recognise the training actors, which the random
+  validation set rewarded. Stopping early gives a slightly better and more stable face model
+  (46.5 +/- 3.9 vs 45.8 +/- 5.1).
+- Main baseline results from now on: the held-out-speaker runs in
+  `results/voice_baseline/<feature>/` and `results/face_baseline/<feature>/`. Figures were regenerated.
 
 ---
 

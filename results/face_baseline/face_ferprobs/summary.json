@@ -1,7 +1,9 @@
 {
   "feature": "face_ferprobs",
   "description": "7 FER2013 expression probabilities per frame, mean+std pooled over frames (14)",
-  "protocol": "IEMOCAP 4-class (exc->hap), 5-fold LOSO, 10% stratified val from training sessions",
+  "protocol": "IEMOCAP 4-class (exc->hap), 5-fold LOSO; 2 held-out training speakers (1 female, 1 male, different sessions) as validation",
+  "val_protocol": "speaker",
+  "val_test_ua_gap": 0.021741701192324825,
   "seeds": [
     42,
     123,
@@ -9,34 +11,34 @@
   ],
   "n_utterances": 5531,
   "fold_mean": {
-    "wa": 0.4576799986753475,
-    "ua": 0.43805379622215257,
-    "macro_f1": 0.4229051718133578,
-    "weighted_f1": 0.4518756814280638
+    "wa": 0.45574628113149895,
+    "ua": 0.43096827579276353,
+    "macro_f1": 0.4170793627298244,
+    "weighted_f1": 0.4480263229400528
   },
   "fold_std": {
-    "wa": 0.060250866857773915,
-    "ua": 0.04418958628740245,
-    "macro_f1": 0.04509920174298631,
-    "weighted_f1": 0.05996304026881231
+    "wa": 0.06312066214793394,
+    "ua": 0.042529698178437214,
+    "macro_f1": 0.04262158227124071,
+    "weighted_f1": 0.05895901834240607
   },
   "seed_std_of_fold_mean": {
-    "wa": 0.003490420063429337,
-    "ua": 0.0012354864504554284,
-    "macro_f1": 0.0003291330367073185,
-    "weighted_f1": 0.002704021683022168
+    "wa": 0.0034344696284841865,
+    "ua": 0.008794839471152087,
+    "macro_f1": 0.009213830492925209,
+    "weighted_f1": 0.005384713650475793
   },
   "pooled_mean_over_seeds": {
-    "wa": 0.4598927258482493,
-    "ua": 0.44825402993097385,
-    "macro_f1": 0.44431303448420006,
-    "weighted_f1": 0.4620739883867817
+    "wa": 0.4584463327909359,
+    "ua": 0.44166117880709715,
+    "macro_f1": 0.4394215193588254,
+    "weighted_f1": 0.45975103891209274
   },
   "per_class_recall_pooled": {
-    "neutral": 0.3583,
-    "happy": 0.6679,
-    "angry": 0.4092,
-    "sad": 0.3576
+    "neutral": 0.3934,
+    "happy": 0.6661,
+    "angry": 0.3923,
+    "sad": 0.3149
   },
   "confusion_pooled_first_seed": {
     "rows=true, cols=pred": [
@@ -47,41 +49,41 @@
     ],
     "matrix": [
       [
-        611,
-        206,
-        375,
-        516
+        725,
+        202,
+        443,
+        338
       ],
       [
-        132,
-        1102,
-        216,
-        186
+        149,
+        1080,
+        269,
+        138
       ],
       [
-        261,
+        318,
         168,
-        446,
-        228
+        437,
+        180
       ],
       [
-        302,
-        166,
-        229,
-        387
+        407,
+        160,
+        235,
+        282
       ]
     ]
   },
   "ua_by_speaker_gender": {
-    "F": 0.47407395767737254,
-    "M": 0.4172826045677371
+    "F": 0.46650210987135693,
+    "M": 0.4129070549626191
   },
   "per_session_ua": {
-    "1": 0.4854,
-    "2": 0.4421,
-    "3": 0.4218,
-    "4": 0.3666,
-    "5": 0.4744
+    "1": 0.4726,
+    "2": 0.425,
+    "3": 0.4245,
+    "4": 0.3649,
+    "5": 0.4677
   },
   "train_config": {
     "hidden_dim": 256,
