@@ -266,6 +266,68 @@ Mean over 15 fold-runs. The old runs are kept in `results/*/<feature>__random_va
 
 ---
 
+## 2026-12-08: Telehealth degradation module
+
+**Purpose.** Simulate what goes wrong in a real video call, at three controlled severity
+levels, so every model can be tested on the same damaged inputs. Degradations are applied
+**only at test time** to the raw signal (audio waveform, camera picture). The damaged input
+then goes through the same face detection, cropping and frozen encoders as clean data, so
+side effects such as a face no longer being found are part of the test.
+
+**Code** (`src/degradation/`): `audio.py` and `video.py` hold the signal operations;
+`protocol.py` holds the condition names, reads the levels from `configs/experiment.yaml`,
+and seeds randomness by (seed, condition, level, utterance id), so any condition can be
+regenerated exactly. 9 unit tests (`tests/test_degradation.py`) check that each condition
+does what it claims, gets stronger with level, keeps sizes, and repeats exactly.
+
+| Condition | Level 1 (mild) | Level 2 (moderate) | Level 3 (severe) |
+|---|---|---|---|
+| Background noise (pink, 1/f) | SNR 20 dB | 10 dB | 0 dB |
+| Phone / codec channel | narrowband 8 kHz (0-4 kHz) | landline: 300-3400 Hz + G.711 mu-law | VoIP: 300-3400 Hz + Opus 6 kbit/s |
+| Audio packet loss (40 ms packets, silence) | 5% | 15% | 30% |
+| Low resolution (sent at a fraction of size, enlarged back) | 1/2 | 1/3 | 1/5 |
+| Poor lighting (gamma, brightness) | 1.8, x0.65 | 2.8, x0.40 | 4.2, x0.20 |
+| Video compression (JPEG quality) | 50 | 25 | 10 |
+| Frame loss (picture freezes on last frame received) | 10% | 25% | 50% |
+| Voice missing / face missing | silence / black frames (one level) | | |
+
+**Two settings corrected from the original plan.**
+1. *Resolution*: the old levels were frame heights 480/360/240 px, which assume HD video.
+   IEMOCAP is already 480 px high, so level 1 would have changed nothing. Now relative scales.
+2. *Telephone channel*: the old level 2 ("4 kHz telephone") did not match a real phone line.
+   Level 2 now uses the ITU-T telephone band (300-3400 Hz) with G.711 mu-law, the standard
+   landline codec. Level 3 uses Opus, the codec of most video-call apps, at its lowest
+   speech bitrate (real codec through ffmpeg/libopus, not an imitation).
+
+**What each level means, measured** (`scripts/make_degradation_examples.py` ->
+`results/degradation_examples/level_measurements.csv` and `degradation_levels.png`; a fixed
+sample of 103 utterances / 886 frames from 10 dialogs, 2 per session):
+
+| Video condition | Face found, L1 / L2 / L3 (clean 99.8%) | Notes |
+|---|---|---|
+| Low resolution | 98.4 / 95.8 / **65.4%** | face crop sharpness 192 -> 52 / 36 / 17 |
+| Poor lighting | 99.0 / 82.6 / **46.3%** | picture brightness 0.53 -> 0.25 / 0.11 / 0.04 |
+| Video compression | 99.8 / 99.4 / 94.9% | face still found, but the expression is blocky and smeared |
+| Frame loss | frozen frames 8.6 / 23.9 / 48.8% | 0.9 / 4.9 / 10.9% of frames come before any frame arrived (no picture) |
+
+Audio: noise gives exactly its target SNR (20 / 10 / 0 dB). Packet loss silences 4.9 / 14.7 /
+29.5% of the audio. The codec levels remove high frequencies: energy above 3.4 kHz falls
+from 1.5% (clean) to 0.5% (narrowband) and 0.03% (telephone, Opus).
+
+**Example sheet** (local only, shows IEMOCAP actors): `results/degradation_examples/
+video_levels_LOCAL_ONLY.jpg` shows one speaker under every video condition and level, and
+`audio_examples_LOCAL_ONLY/` has one utterance at every audio condition and level (WAV files).
+
+**Speed-up for testing.** `scripts/cache_speaker_panels.py` stores the speaker's camera
+panel for all 48,621 sampled frames once (`iemocap_speaker_panels.h5`, 7.6 GB, 13 min). Each
+damaged video condition can then skip decoding the videos. Check: re-running detection on
+the cached panels of 3 random dialogs (1,048 frames) gave 100% agreement with the original
+extraction on which frames have a face, and practically identical crops (mean absolute pixel
+difference 0.013 out of 255). 15 frames could not be decoded from the video files; they are
+stored as black frames (no face), as in the original extraction.
+
+---
+
 ## Open issues and limitations (to discuss)
 
 - Speaker identity in face embeddings (see face-only baseline). Option: normalise each
@@ -276,8 +338,9 @@ Mean over 15 fold-runs. The old runs are kept in `results/*/<feature>__random_va
 - FER2013 duplicates and train/test overlap (handled by also reporting de-duplicated accuracy).
 - The left-panel actor wears motion-capture markers on the face, which FER2013 never shows;
   this may lower face accuracy for that actor.
-- IEMOCAP video is only 480 pixels high, and faces are small (about 50 px). The
-  `low_resolution` levels in `configs/experiment.yaml` (480/360/240 px) assumed HD video:
-  480 would be no change. They should be redefined as relative scale factors when the
-  degradation module is built.
+- ~~IEMOCAP video is only 480 px high, so the 480/360/240 px resolution levels would not
+  degrade level 1.~~ Resolved 2026-12-08: levels are now relative scales (1/2, 1/3, 1/5).
 - MOSEI: 2 test videos lack labels; COVAREP has infinite values to clean.
+- Degradations are synthetic and stationary (pink noise, independent packet/frame losses).
+  Real calls have bursty losses and non-stationary noise; the degradations are a controlled,
+  repeatable approximation, not a recording of real calls.

@@ -1,0 +1,27 @@
+{
+  "started": "2026-12-08 02:06:43",
+  "command": "python scripts/make_degradation_examples.py",
+  "git_commit": "b2334b1 (+uncommitted changes)",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.4",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "settings": {
+    "sample": "103 utterances from 10 dialogs (2 per session, 12 utterances each)",
+    "conditions": {
+      "background_noise": "pink noise added at a speech-to-noise ratio of 10 dB",
+      "narrowband_codec": "phone/VoIP channel: telephone_pstn_g711",
+      "audio_packet_loss": "15% of 40 ms audio packets lost (silence)",
+      "voice_missing": "no audio at all",
+      "low_resolution": "picture sent at 0.33 of its size and enlarged back",
+      "poor_lighting": "under-exposed: gamma 2.8, brightness x0.4",
+      "video_compression": "JPEG quality 25",
+      "frame_loss": "25% of frames lost; the picture freezes on the last frame received",
+      "face_missing": "no video at all (black frames)"
+    }
+  }
+}

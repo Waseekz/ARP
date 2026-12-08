@@ -1,0 +1,20 @@
+
+==============================================================================
+Cache speaker panels of all sampled IEMOCAP frames
+started 2026-12-08 01:57:25 | command: python scripts/cache_speaker_panels.py
+git commit: b2334b1 (+uncommitted changes)
+==============================================================================
+[01:57:25] 5531 utterances, 48621 frames -> iemocap_speaker_panels.h5
+[01:58:21] dialog 15/151 | 0.9 min, ~8 min left
+[01:59:58] dialog 30/151 | 2.5 min, ~10 min left
+[02:01:16] dialog 45/151 | 3.9 min, ~9 min left
+[02:02:28] dialog 60/151 | 5.0 min, ~8 min left
+[02:03:39] dialog 75/151 | 6.2 min, ~6 min left
+[02:05:02] dialog 90/151 | 7.6 min, ~5 min left
+[02:06:24] dialog 105/151 | 9.0 min, ~4 min left
+[02:07:54] dialog 120/151 | 10.5 min, ~3 min left
+[02:09:20] dialog 135/151 | 11.9 min, ~1 min left
+[02:10:38] dialog 150/151 | 13.2 min, ~0 min left
+[02:10:44] dialog 151/151 | 13.3 min, ~0 min left
+[02:10:44] RESULT cached 48621 panels (7.6 GB); frames that could not be decoded: 15
+finished 2026-12-08 02:10:44 (13.3 min)

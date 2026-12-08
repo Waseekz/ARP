@@ -1,0 +1,26 @@
+modality,condition,level,setting,signal_to_distortion_db,energy_above_3400hz_pct,audio_lost_pct,face_found_pct,mean_detection_confidence,panel_brightness,face_sharpness,n_frames,frames_frozen_pct,frames_before_first_arrival_pct
+audio,clean,0,original recording,inf,1.466,0.000,,,,,,,
+audio,background_noise,1,pink noise added at a speech-to-noise ratio of 20 dB,20.000,1.527,0.000,,,,,,,
+audio,background_noise,2,pink noise added at a speech-to-noise ratio of 10 dB,10.000,2.039,0.000,,,,,,,
+audio,background_noise,3,pink noise added at a speech-to-noise ratio of 0 dB,-0.000,4.538,0.000,,,,,,,
+audio,narrowband_codec,1,phone/VoIP channel: narrowband_8k,21.969,0.485,0.000,,,,,,,
+audio,narrowband_codec,2,phone/VoIP channel: telephone_pstn_g711,8.551,0.032,0.000,,,,,,,
+audio,narrowband_codec,3,phone/VoIP channel: voip_opus_6kbps,1.539,0.032,0.000,,,,,,,
+audio,audio_packet_loss,1,5% of 40 ms audio packets lost (silence),15.119,1.436,4.918,,,,,,,
+audio,audio_packet_loss,2,15% of 40 ms audio packets lost (silence),8.745,1.468,14.704,,,,,,,
+audio,audio_packet_loss,3,30% of 40 ms audio packets lost (silence),5.266,1.485,29.513,,,,,,,
+audio,voice_missing,1,no audio at all,0.000,0.000,99.758,,,,,,,
+video,clean,0,original video,,,,99.774,0.999,0.530,192.499,886.000,,
+video,low_resolution,1,picture sent at 0.50 of its size and enlarged back,,,,98.420,0.998,0.530,51.976,886.000,,
+video,low_resolution,2,picture sent at 0.33 of its size and enlarged back,,,,95.824,0.996,0.529,35.511,886.000,,
+video,low_resolution,3,picture sent at 0.20 of its size and enlarged back,,,,65.350,0.983,0.529,16.937,886.000,,
+video,poor_lighting,1,"under-exposed: gamma 1.8, brightness x0.65",,,,98.984,0.997,0.248,82.288,886.000,,
+video,poor_lighting,2,"under-exposed: gamma 2.8, brightness x0.4",,,,82.619,0.991,0.111,31.146,886.000,,
+video,poor_lighting,3,"under-exposed: gamma 4.2, brightness x0.2",,,,46.275,0.972,0.039,11.021,886.000,,
+video,video_compression,1,JPEG quality 50,,,,99.774,0.999,0.530,183.485,886.000,,
+video,video_compression,2,JPEG quality 25,,,,99.436,0.998,0.531,172.582,886.000,,
+video,video_compression,3,JPEG quality 10,,,,94.921,0.995,0.530,170.691,886.000,,
+video,frame_loss,1,10% of frames lost; the picture freezes on the last frame received,,,,,,,,,8.635,0.865
+video,frame_loss,2,25% of frames lost; the picture freezes on the last frame received,,,,,,,,,23.873,4.926
+video,frame_loss,3,50% of frames lost; the picture freezes on the last frame received,,,,,,,,,48.788,10.904
+video,face_missing,1,no video at all (black frames),,,,0.000,0.000,0.000,0.000,886.000,,

@@ -25,7 +25,7 @@ src/
   features/     Voice (wav2vec 2.0, eGeMAPS) and face (crops, quality cues) features
   models/       Voice head, FER2013 ResNet-50 face encoder (fusion models to come)
   training/     Leave-one-session-out fold trainer
-  degradation/  Telehealth degradations (to come)
+  degradation/  Telehealth degradations: audio.py, video.py, protocol.py (levels from config)
   evaluation/   WA, UA, macro-F1 (statistical tests to come)
 scripts/        One runnable script per pipeline step (see below)
 tests/          Unit and leakage-integrity tests
@@ -44,6 +44,8 @@ results/        One folder per step: run_log.txt, config.json, training_history.
 | 6. Face embeddings | `python scripts/embed_faces.py` | `results/face_embedding/` |
 | 7. Face-only baseline | `python scripts/train_unimodal_baseline.py --features face_resnet50 face_ferprobs` | `results/face_baseline/` |
 | 8. Figures | `python scripts/plot_results.py` | `results/figures/` |
+| 9. Degradation levels: measurements and examples | `python scripts/make_degradation_examples.py` | `results/degradation_examples/` |
+| 10. Cache camera panels for degraded video tests | `python scripts/cache_speaker_panels.py` | `results/panel_cache/` |
 
 ### Results so far (IEMOCAP 4-class, 5-fold leave-one-session-out, 3 seeds)
 Validation for early stopping uses two held-out training speakers (one female, one male), so
