@@ -7,8 +7,8 @@ import unittest
 import numpy as np
 import torch
 
-from src.features.face import (CROP_SIZE, dialog_anchor, fer_input, sample_times, select_face,
-                               speaker_side, square_crop, to_fer_gray48)
+from src.features.face import (CROP_SIZE, dialog_anchor, fer_input, pool_face_frames, sample_times,
+                               select_face, speaker_side, square_crop, to_fer_gray48)
 from src.models.face import EMBED_DIM, build_fer_resnet50, forward_with_embedding
 
 
@@ -18,6 +18,18 @@ class TestFacePipeline(unittest.TestCase):
         self.assertEqual(speaker_side("Ses01F_impro01", "M"), "right")
         self.assertEqual(speaker_side("Ses05M_script02_2", "M"), "left")
         self.assertEqual(speaker_side("Ses05M_script02_2", "F"), "right")
+
+    def test_pool_face_frames_uses_only_frames_with_a_face(self) -> None:
+        emb = np.array([[1.0, 2.0], [3.0, 4.0], [100.0, 100.0], [5.0, 5.0]])
+        probs = np.array([[0.2, 0.8], [0.4, 0.6], [0.9, 0.1], [0.5, 0.5]])
+        found = np.array([True, True, False, False])   # utterance 0: frames 0-2, utterance 1: frame 3
+        pe, pp, nf = pool_face_frames(emb, probs, found, np.array([0, 3, 4]))
+        self.assertEqual(pe.shape, (2, 1, 4))
+        self.assertEqual(pp.shape, (2, 1, 4))
+        np.testing.assert_allclose(pe[0, 0], [2.0, 3.0, 1.0, 1.0])     # mean, std of frames 0-1 only
+        np.testing.assert_allclose(pp[0, 0], [0.3, 0.7, 0.1, 0.1], atol=1e-6)
+        np.testing.assert_array_equal(nf, [2, 0])
+        self.assertFalse(pe[1].any() or pp[1].any())                   # no face -> zeros
 
     def test_sample_times_bounds(self) -> None:
         short = sample_times(10.0, 10.6)            # 0.6 s -> at least 4 frames

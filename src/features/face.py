@@ -165,6 +165,26 @@ def square_crop(img: np.ndarray, box, margin: float = 0.2, size: int = CROP_SIZE
     return cv2.resize(crop, (size, size), interpolation=cv2.INTER_AREA)
 
 
+def pool_face_frames(emb: np.ndarray, probs: np.ndarray, found: np.ndarray,
+                     offsets: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Per-utterance pooling over frames with a face: mean + std of embeddings (N, 1, 2D),
+    mean + std of FER probabilities (N, 1, 2C), and the number of face frames (N,).
+    Utterances without any face get all-zero vectors."""
+    n = len(offsets) - 1
+    pe = np.zeros((n, 1, 2 * emb.shape[1]), dtype=np.float32)
+    pp = np.zeros((n, 1, 2 * probs.shape[1]), dtype=np.float32)
+    nf = np.zeros(n, dtype=np.int32)
+    for u in range(n):
+        a, b = offsets[u], offsets[u + 1]
+        m = found[a:b]
+        nf[u] = int(m.sum())
+        if nf[u]:
+            e, p = emb[a:b][m].astype(np.float32), probs[a:b][m].astype(np.float32)
+            pe[u, 0] = np.concatenate([e.mean(0), e.std(0)])
+            pp[u, 0] = np.concatenate([p.mean(0), p.std(0)])
+    return pe, pp, nf
+
+
 def image_quality(crop_rgb: np.ndarray) -> tuple[float, float]:
     """(brightness in [0, 1], sharpness = variance of the Laplacian) of an RGB crop."""
     gray = cv2.cvtColor(crop_rgb, cv2.COLOR_RGB2GRAY)

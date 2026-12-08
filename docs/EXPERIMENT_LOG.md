@@ -328,6 +328,39 @@ stored as black frames (no face), as in the original extraction.
 
 ---
 
+## 2026-12-08: Damaged test inputs for every condition (overnight run)
+
+**Purpose.** Produce the model inputs for all 5,531 utterances under every condition and
+level, so trained models can be tested on damaged calls without re-running the encoders.
+Script: `scripts/extract_degraded_features.py`. Audio and video run as two processes at once.
+
+| Modality | Pipeline (same frozen steps as the clean data) | Saved per utterance |
+|---|---|---|
+| Audio | waveform -> damage -> wav2vec 2.0 | 13-layer mean+std (voice baseline input); frame sequence = mean of layers 6-8, 50 frames/s (for MulT) |
+| Video | cached speaker panel -> damage -> MTCNN -> speaker-face selection -> crop -> FER2013 ResNet-50 | per-frame 2048-d embedding, 7 FER probabilities, quality cues; pooled embedding and pooled FER probabilities |
+| Frame loss | each frame shows the last frame received (reuses clean per-frame features) | as video, plus a `frozen` flag per frame |
+
+**A clean reference ("clean_L0") is written for both modalities**, through the same code
+with no damage applied. It is a control: any accuracy change between clean_L0 and a damaged
+condition is caused by the damage, not by the re-run pipeline.
+
+**Checks before the full run** (40-utterance smoke test, all 25 outputs):
+- Audio clean_L0 equals the features the voice baseline was trained on (difference 0.0).
+- Video clean_L0 equals the original face extraction: same frames with a face (100%), same
+  boxes and quality values (difference 0.0); embeddings differ by at most 0.008 (bf16 rounding).
+- Found on the way: MTCNN's face boxes move by up to ~2 px depending on how many images are
+  in one batch. The first version used batches of 64 and gave slightly different crops for
+  ~2% of frames. Fixed by running MTCNN one utterance at a time, exactly as the clean run did.
+- Every damaged audio condition changes the features (mean absolute change 0.06-0.18 vs clean).
+- Frame loss L3 froze 50.3% of frames; frames that were not lost are identical to clean.
+
+**Outputs** (git-ignored, derived from licensed data): `data/processed/features/degraded/
+{audio,video}/<condition>_L<level>.h5`. Run records: `results/degraded_features/{audio,video}/`
+(`run_log.txt`, `config.json`, `condition_summary.csv` with face-found % per condition).
+A finished condition is skipped on restart, so an interrupted run can simply be started again.
+
+---
+
 ## Open issues and limitations (to discuss)
 
 - Speaker identity in face embeddings (see face-only baseline). Option: normalise each
