@@ -127,13 +127,17 @@ class EarlyBatcher:
     training mean (0 after standardisation) and flag 0."""
 
     def __init__(self, data: FusionInputs, stats: dict, device: str) -> None:
-        t = lambda a: torch.from_numpy(np.ascontiguousarray(a, dtype=np.float32)).to(device)  # noqa: E731
-        self.voice = (t(data.voice_pooled) - t(stats["voice_mu"])) / t(stats["voice_sd"])
-        flag = data.face_frames_n > 0
-        face = (t(data.face_pooled) - t(stats["face_mu"])) / t(stats["face_sd"])
-        self.flag = t(flag[:, None])
-        self.face = face * self.flag
         self.device = device
+        self.raw_voice = torch.from_numpy(np.ascontiguousarray(data.voice_pooled)).to(device)   # float16
+        self.raw_face = torch.from_numpy(np.ascontiguousarray(data.face_pooled)).to(device)
+        self.flag = torch.from_numpy((data.face_frames_n > 0)[:, None].astype(np.float32)).to(device)
+        self.set_stats(stats)
+
+    def set_stats(self, stats: dict) -> None:
+        """Normalisation of one fold model (from training, or loaded from its checkpoint)."""
+        t = lambda a: torch.as_tensor(np.asarray(a, dtype=np.float32), device=self.device)  # noqa: E731
+        self.voice = (self.raw_voice.float() - t(stats["voice_mu"])) / t(stats["voice_sd"])
+        self.face = (self.raw_face.float() - t(stats["face_mu"])) / t(stats["face_sd"]) * self.flag
 
     def __call__(self, model: nn.Module, rows: np.ndarray) -> torch.Tensor:
         r = torch.from_numpy(rows).to(self.device)
@@ -150,10 +154,13 @@ class SequenceBatcher:
         self.found = t(data.video_found)
         self.a_start, self.a_len = t(data.audio_start.astype(np.int64)), t(data.audio_len.astype(np.int64))
         self.v_start, self.v_len = t(data.video_start.astype(np.int64)), t(data.video_len.astype(np.int64))
-        f = lambda a: torch.from_numpy(np.asarray(a, dtype=np.float32)).to(device)  # noqa: E731
+        self.device = device
+        self.set_stats(stats)
+
+    def set_stats(self, stats: dict) -> None:
+        f = lambda a: torch.as_tensor(np.asarray(a, dtype=np.float32), device=self.device)  # noqa: E731
         self.a_mu, self.a_sd = f(stats["audio_mu"]), f(stats["audio_sd"])
         self.v_mu, self.v_sd = f(stats["video_mu"]), f(stats["video_sd"])
-        self.device = device
 
     @staticmethod
     def _gather(table, start, length):

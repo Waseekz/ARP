@@ -476,6 +476,83 @@ UA per test session (mean of 3 seeds): MulT beats voice only in all 5 sessions (
 
 ---
 
+## 2026-12-09: Clean-trained models tested on every telehealth degradation
+
+**Purpose.** The second research question: how do the unimodal and fusion models hold up
+when the call is damaged? Nothing is retrained: every saved fold model (5 models x 5 test
+sessions x 3 seeds) is run on its own test session with **one modality damaged and the
+other clean**, for all 23 condition-levels. Script: `scripts/evaluate_degraded.py` ->
+`results/degraded_eval/` (1,875 evaluations, 7.5 min).
+
+**Checks.** On clean inputs every model reproduces its training result exactly (max UA
+difference 0.000000, all 75 fold models). The video pipeline control (re-extracted with no
+damage) gives the same UA as clean to 0.1 point for every model.
+
+**Results** (UA %, mean of 15 runs; full table `ua_table.csv`, per-run `fold_metrics.csv`,
+paired drops `summary.csv`, figure `results/figures/degraded_ua_curves.png`):
+
+| Condition | L | Voice | Face | Late | Early | MulT |
+|---|---|---|---|---|---|---|
+| **Clean** | | 66.6 | 46.5 | 67.9 | 66.1 | **69.9** |
+| Background noise (20 / 10 / 0 dB) | 1 | 58.7 | 46.5 | 60.8 | 59.9 | **66.6** |
+| | 2 | 43.1 | 46.5 | 48.5 | 50.1 | **52.1** |
+| | 3 | 27.6 | **46.5** | 32.2 | 37.3 | 35.0 |
+| Phone / codec (8 kHz / G.711 / Opus) | 3 | 54.6 | 46.5 | 57.3 | 60.5 | **61.1** |
+| Audio packet loss (5 / 15 / 30%) | 3 | 44.7 | 46.5 | 49.0 | 55.4 | **59.8** |
+| Voice missing | - | 24.6 | **46.5** | 27.3 | 34.7 | 34.6 |
+| Low resolution (1/2 / 1/3 / 1/5) | 1 | **66.6** | 37.8 | 65.4 | 56.1 | 62.3 |
+| | 3 | **66.6** | 27.1 | 63.7 | 45.6 | 52.1 |
+| Poor lighting | 3 | **66.6** | 26.7 | 64.4 | 54.4 | 61.3 |
+| Video compression (JPEG q10) | 3 | **66.6** | 33.7 | 65.0 | 58.3 | 63.5 |
+| Frame loss (50% frozen) | 3 | 66.6 | 42.0 | 66.9 | 63.4 | **68.6** |
+| Face missing | - | **66.6** | 25.0 | **66.6** | 61.2 | 58.4 |
+
+Summary over the 23 damaged condition-levels (`robustness.csv`):
+
+| | Voice | Face | Late | Early | MulT |
+|---|---|---|---|---|---|
+| Mean UA, 9 damaged-audio levels | 52.8 | 46.5 | 55.8 | 57.8 | **60.3** |
+| Mean UA, 12 damaged-video levels | **66.6** | 37.7 | 66.0 | 59.0 | 64.4 |
+| Worst case | 24.6 | 25.0 | 27.3 | 34.7 | 34.6 |
+| Levels where it is below the better single modality | - | - | 8 | 15 | 9 |
+| Levels where it is the best model | 7 | 2 | 0 | 0 | 14 |
+
+**Findings.**
+1. **MulT is the most robust model when the audio is damaged.** With mild noise it loses
+   only 3.3 points (voice only loses 7.9); with 30% packet loss it keeps 59.8 (voice only
+   44.7). The face stream genuinely rescues it when the voice is partly damaged.
+2. **But when the face is damaged, the fusion models get worse than voice alone.** At 1/5
+   resolution MulT falls to 52.1 and early fusion to 45.6, while voice only stays at 66.6. A
+   model trained only on clean data has no way of knowing the face has become unreliable,
+   so it keeps trusting it. This happens for MulT on 9 of the 23 damaged levels.
+3. **Late fusion is the safest with damaged video** (never more than 4.3 points below clean),
+   because voice already carries 2/3 of the weight and it uses voice alone when no face is
+   detected. It gains less than MulT from the face on clean data, though.
+4. **Nothing falls back properly when a modality is lost.** With the voice missing (or at
+   0 dB noise) every fusion model ends at 27-37%, *below the face-only model (46.5%)*. With
+   the face missing, MulT (58.4) is 8 points below voice only. The fusion models are
+   worse than simply ignoring the lost modality.
+5. **Why: confident collapse.** At 0 dB noise the voice model labels 84% of utterances
+   *sad*, with the same confidence as on clean speech (mean top probability 0.79 vs 0.82).
+   Damaged faces at 1/5 resolution are mostly labelled *happy*. The models do not become
+   uncertain; they become confidently wrong, and the fusion follows the confident stream.
+6. Frame loss hardly matters (MulT 68.6 at 50% frozen frames), as the feature check predicted.
+
+**What this means for the project.** No clean-trained fusion is best everywhere: MulT wins
+on clean and damaged audio, late fusion or voice only on damaged video, face only when the
+voice is gone. This is the gap the planned quality-aware model (after the review) is meant
+to close: use observable signal-quality cues (face found, sharpness, brightness, audio
+level/SNR) to decide how much to trust each modality, and train with modality dropout so the
+model learns to fall back on the intact one. Success criteria are now concrete: keep MulT's
+clean and damaged-audio results, never fall below the better single modality, and reach at
+least face-only UA when the voice is missing and voice-only UA when the face is missing.
+
+**Limitations of this test.** One modality is damaged at a time (real calls can damage
+both); degradations are synthetic and stationary; differences of 1-2 points between models
+are within the spread between sessions and need the planned significance tests.
+
+---
+
 ## Open issues and limitations (to discuss)
 
 - Speaker identity in face embeddings (see face-only baseline). Option: normalise each

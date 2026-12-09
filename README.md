@@ -49,6 +49,7 @@ results/        One folder per step: run_log.txt, config.json, training_history.
 | 11. Damaged test inputs, every condition (~2 h) | `python scripts/extract_degraded_features.py --modality audio` and `--modality video` | `results/degraded_features/` |
 | 12. How much each condition changes the inputs | `python scripts/summarise_degraded_features.py` | `results/degraded_features/feature_change_vs_clean.csv` |
 | 13. Face + voice fusion on clean data: voice, face, late, early, MulT (~17 min) | `python scripts/train_fusion.py --models late early mult` | `results/fusion/` |
+| 14. Test every saved model on every degradation (~8 min) | `python scripts/evaluate_degraded.py` | `results/degraded_eval/` |
 
 ### Results so far (IEMOCAP 4-class, 5-fold leave-one-session-out, 3 seeds)
 Validation for early stopping uses two held-out training speakers (one female, one male), so
@@ -62,6 +63,16 @@ validation, like the test, contains only unseen people (see docs/EXPERIMENT_LOG.
 | Late fusion (weighted average of voice and face) | 67.9 | 67.3 | 67.3 |
 | Early fusion (joined features, one MLP) | 66.1 | 65.7 | 65.3 |
 | **MulT (cross-modal transformer)** | **69.9** | **68.9** | **68.7** |
+
+Under telehealth degradations (clean-trained models, one modality damaged; mean UA, details in `docs/EXPERIMENT_LOG.md` and `results/degraded_eval/`):
+
+| Model | Clean | Damaged audio (9 levels) | Damaged video (12 levels) | Voice missing | Face missing |
+|---|---|---|---|---|---|
+| Voice only | 66.6 | 52.8 | 66.6 | 24.6 | 66.6 |
+| Face only | 46.5 | 46.5 | 37.7 | 46.5 | 25.0 |
+| Late fusion | 67.9 | 55.8 | 66.0 | 27.3 | 66.6 |
+| Early fusion | 66.1 | 57.8 | 59.0 | 34.7 | 61.2 |
+| MulT | 69.9 | 60.3 | 64.4 | 34.6 | 58.4 |
 
 Face encoder on FER2013 PrivateTest: 73.0% accuracy (71.0% on the de-duplicated subset).
 

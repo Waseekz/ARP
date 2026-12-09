@@ -9,6 +9,8 @@ regenerated any time after a run:
   wav2vec2_layer_weights.png  learned wav2vec 2.0 layer mix (mean over 15 fold-runs)
   fusion_comparison.png       clean UA of voice, face, late, early and MulT fusion, and each
                               model's paired gain over voice only (15 fold-runs)
+  degraded_ua_curves.png      UA of every model as each telehealth degradation gets worse,
+                              and with one modality missing (clean-trained models)
 
 Usage:
   python scripts/plot_results.py
@@ -226,11 +228,64 @@ def fusion_comparison(res: Path, out: Path) -> None:
     plt.close(fig)
 
 
+GRADED = [("background_noise", "Background noise", ["clean", "20 dB", "10 dB", "0 dB"]),
+          ("narrowband_codec", "Phone / codec channel", ["clean", "8 kHz", "G.711", "Opus"]),
+          ("audio_packet_loss", "Audio packet loss", ["clean", "5%", "15%", "30%"]),
+          ("low_resolution", "Low resolution", ["clean", "1/2", "1/3", "1/5"]),
+          ("poor_lighting", "Poor lighting", ["clean", "mild", "moderate", "severe"]),
+          ("video_compression", "Video compression (JPEG)", ["clean", "q50", "q25", "q10"]),
+          ("frame_loss", "Frame loss (freeze)", ["clean", "10%", "25%", "50%"])]
+MODEL_STYLE = {"voice": ("Voice only", "#4d4d4d", "-"), "face": ("Face only", "#9a9a9a", "--"),
+               "late": ("Late fusion", SERIES[0], "-"), "early": ("Early fusion", SERIES[1], "-"),
+               "mult": ("MulT", SERIES[2], "-")}
+
+
+def degraded_curves(res: Path, out: Path) -> None:
+    path = res / "degraded_eval" / "summary.csv"
+    if not path.exists():
+        return
+    s = pd.read_csv(path)
+    ua = {(r.model, r.name): r.ua_mean * 100 for r in s.itertuples()}
+    if not any(n == "clean" for _, n in ua):
+        return
+    fig, axes = plt.subplots(2, 4, figsize=(13.5, 6.4), sharey=True, gridspec_kw={"hspace": 0.45, "wspace": 0.08})
+    for ax, (cond, title, ticks) in zip(axes.flat, GRADED):
+        ref = "clean" if cond in ("background_noise", "narrowband_codec", "audio_packet_loss") else "video_pipeline_control"
+        for m, (name, color, ls) in MODEL_STYLE.items():
+            ys = [ua.get((m, ref))] + [ua.get((m, f"{cond}_L{lv}")) for lv in (1, 2, 3)]
+            if None in ys:
+                continue
+            ax.plot(range(4), ys, color=color, ls=ls, lw=2 if m in ("late", "early", "mult") else 1.5,
+                    marker="o", ms=3.5, label=name)
+        ax.axhline(25, color=AXIS, lw=1)
+        ax.set(title=title, xticks=range(4), xticklabels=ticks, ylim=(15, 75))
+        ax.grid(axis="x", visible=False)
+    for ax in axes[:, 0]:
+        ax.set_ylabel("UA (%)")
+    axes[1, 0].text(0, 26, "chance (25%)", ha="left", va="bottom", color=INK2, fontsize=8)
+    ax = axes.flat[7]
+    names = [("clean", "clean"), ("voice_missing_L1", "voice\nmissing"), ("face_missing_L1", "face\nmissing")]
+    width = 0.16
+    for i, (m, (name, color, _)) in enumerate(MODEL_STYLE.items()):
+        vals = [ua.get((m, n), np.nan) for n, _ in names]
+        ax.bar(np.arange(3) + (i - 2) * width, vals, width=width * 0.92, color=color)
+    ax.axhline(25, color=AXIS, lw=1)
+    ax.set(title="One modality missing", xticks=range(3), xticklabels=[t for _, t in names], ylim=(15, 75))
+    ax.grid(axis="x", visible=False)
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncols=5, bbox_to_anchor=(0.5, 1.0), fontsize=9)
+    fig.suptitle("Clean-trained models under telehealth degradations (UA, mean of 5 test sessions x 3 seeds)",
+                 color=INK, fontsize=12, y=1.04)
+    fig.savefig(out / "degraded_ua_curves.png")
+    plt.close(fig)
+
+
 def main() -> None:
     res = load_paths()["results_dir"]
     out = res / "figures"
     out.mkdir(parents=True, exist_ok=True)
-    for fn in (fer_curves, fer_confusion, ua_by_session, confusions, layer_weights, fusion_comparison):
+    for fn in (fer_curves, fer_confusion, ua_by_session, confusions, layer_weights, fusion_comparison,
+               degraded_curves):
         fn(res, out)
     print("figures:", sorted(p.name for p in out.glob("*.png")))
 

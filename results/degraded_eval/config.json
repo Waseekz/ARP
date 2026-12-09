@@ -1,0 +1,188 @@
+{
+  "started": "2026-12-09 00:54:33",
+  "command": "python scripts/evaluate_degraded.py",
+  "git_commit": "6d248d9 (+uncommitted changes)",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.4",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "settings": {
+    "models": [
+      "voice",
+      "face",
+      "late",
+      "early",
+      "mult"
+    ],
+    "model_source": "C:\\Msc\\ARP\\Research project\\Research project\\results\\fusion",
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "test_sessions": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "conditions": [
+      {
+        "name": "clean",
+        "audio": "clean",
+        "video": "clean",
+        "setting": "original clean features"
+      },
+      {
+        "name": "video_pipeline_control",
+        "audio": "clean",
+        "video": "clean_L0",
+        "setting": "video through the degradation pipeline, no damage"
+      },
+      {
+        "name": "background_noise_L1",
+        "audio": "background_noise_L1",
+        "video": "clean",
+        "setting": "pink noise added at a speech-to-noise ratio of 20 dB"
+      },
+      {
+        "name": "background_noise_L2",
+        "audio": "background_noise_L2",
+        "video": "clean",
+        "setting": "pink noise added at a speech-to-noise ratio of 10 dB"
+      },
+      {
+        "name": "background_noise_L3",
+        "audio": "background_noise_L3",
+        "video": "clean",
+        "setting": "pink noise added at a speech-to-noise ratio of 0 dB"
+      },
+      {
+        "name": "narrowband_codec_L1",
+        "audio": "narrowband_codec_L1",
+        "video": "clean",
+        "setting": "phone/VoIP channel: narrowband_8k"
+      },
+      {
+        "name": "narrowband_codec_L2",
+        "audio": "narrowband_codec_L2",
+        "video": "clean",
+        "setting": "phone/VoIP channel: telephone_pstn_g711"
+      },
+      {
+        "name": "narrowband_codec_L3",
+        "audio": "narrowband_codec_L3",
+        "video": "clean",
+        "setting": "phone/VoIP channel: voip_opus_6kbps"
+      },
+      {
+        "name": "audio_packet_loss_L1",
+        "audio": "audio_packet_loss_L1",
+        "video": "clean",
+        "setting": "5% of 40 ms audio packets lost (silence)"
+      },
+      {
+        "name": "audio_packet_loss_L2",
+        "audio": "audio_packet_loss_L2",
+        "video": "clean",
+        "setting": "15% of 40 ms audio packets lost (silence)"
+      },
+      {
+        "name": "audio_packet_loss_L3",
+        "audio": "audio_packet_loss_L3",
+        "video": "clean",
+        "setting": "30% of 40 ms audio packets lost (silence)"
+      },
+      {
+        "name": "voice_missing_L1",
+        "audio": "voice_missing_L1",
+        "video": "clean",
+        "setting": "no audio at all"
+      },
+      {
+        "name": "low_resolution_L1",
+        "audio": "clean",
+        "video": "low_resolution_L1",
+        "setting": "picture sent at 0.50 of its size and enlarged back"
+      },
+      {
+        "name": "low_resolution_L2",
+        "audio": "clean",
+        "video": "low_resolution_L2",
+        "setting": "picture sent at 0.33 of its size and enlarged back"
+      },
+      {
+        "name": "low_resolution_L3",
+        "audio": "clean",
+        "video": "low_resolution_L3",
+        "setting": "picture sent at 0.20 of its size and enlarged back"
+      },
+      {
+        "name": "poor_lighting_L1",
+        "audio": "clean",
+        "video": "poor_lighting_L1",
+        "setting": "under-exposed: gamma 1.8, brightness x0.65"
+      },
+      {
+        "name": "poor_lighting_L2",
+        "audio": "clean",
+        "video": "poor_lighting_L2",
+        "setting": "under-exposed: gamma 2.8, brightness x0.4"
+      },
+      {
+        "name": "poor_lighting_L3",
+        "audio": "clean",
+        "video": "poor_lighting_L3",
+        "setting": "under-exposed: gamma 4.2, brightness x0.2"
+      },
+      {
+        "name": "video_compression_L1",
+        "audio": "clean",
+        "video": "video_compression_L1",
+        "setting": "JPEG quality 50"
+      },
+      {
+        "name": "video_compression_L2",
+        "audio": "clean",
+        "video": "video_compression_L2",
+        "setting": "JPEG quality 25"
+      },
+      {
+        "name": "video_compression_L3",
+        "audio": "clean",
+        "video": "video_compression_L3",
+        "setting": "JPEG quality 10"
+      },
+      {
+        "name": "frame_loss_L1",
+        "audio": "clean",
+        "video": "frame_loss_L1",
+        "setting": "10% of frames lost; the picture freezes on the last frame received"
+      },
+      {
+        "name": "frame_loss_L2",
+        "audio": "clean",
+        "video": "frame_loss_L2",
+        "setting": "25% of frames lost; the picture freezes on the last frame received"
+      },
+      {
+        "name": "frame_loss_L3",
+        "audio": "clean",
+        "video": "frame_loss_L3",
+        "setting": "50% of frames lost; the picture freezes on the last frame received"
+      },
+      {
+        "name": "face_missing_L1",
+        "audio": "clean",
+        "video": "face_missing_L1",
+        "setting": "no video at all (black frames)"
+      }
+    ],
+    "rule": "one modality damaged, the other clean; models trained on clean data only"
+  }
+}

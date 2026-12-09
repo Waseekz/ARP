@@ -1,0 +1,67 @@
+
+==============================================================================
+Clean-trained models tested on telehealth degradations (IEMOCAP 4-class)
+started 2026-12-09 00:54:33 | command: python scripts/evaluate_degraded.py
+git commit: 6d248d9 (+uncommitted changes)
+==============================================================================
+[00:54:37] loaded 75 fold models (5 models x 3 seeds x 5 sessions) | 25 conditions
+[00:54:54] clean                        | voice  66.6  face  46.5  late  67.9  early  66.1  mult  69.9 | 17s
+[00:55:10] video_pipeline_control       | voice  66.6  face  46.5  late  67.9  early  66.1  mult  69.9 | 16s
+[00:55:26] background_noise_L1          | voice  58.7  face  46.5  late  60.8  early  59.9  mult  66.6 | 16s
+[00:55:41] background_noise_L2          | voice  43.1  face  46.5  late  48.5  early  50.1  mult  52.1 | 15s
+[00:55:55] background_noise_L3          | voice  27.6  face  46.5  late  32.2  early  37.3  mult  35.0 | 14s
+[00:56:12] narrowband_codec_L1          | voice  64.6  face  46.5  late  66.2  early  65.7  mult  68.6 | 16s
+[00:56:26] narrowband_codec_L2          | voice  61.0  face  46.5  late  63.3  early  64.4  mult  65.3 | 15s
+[00:56:41] narrowband_codec_L3          | voice  54.6  face  46.5  late  57.3  early  60.5  mult  61.1 | 14s
+[00:56:55] audio_packet_loss_L1         | voice  63.5  face  46.5  late  65.3  early  64.8  mult  68.9 | 15s
+[00:57:11] audio_packet_loss_L2         | voice  57.2  face  46.5  late  59.5  early  61.7  mult  65.6 | 15s
+[00:57:25] audio_packet_loss_L3         | voice  44.7  face  46.5  late  49.0  early  55.4  mult  59.8 | 14s
+[00:57:40] voice_missing_L1             | voice  24.6  face  46.5  late  27.3  early  34.7  mult  34.6 | 15s
+[00:57:55] low_resolution_L1            | voice  66.6  face  37.8  late  65.4  early  56.1  mult  62.3 | 15s
+[00:58:08] low_resolution_L2            | voice  66.6  face  31.6  late  63.6  early  48.5  mult  55.4 | 14s
+[00:58:22] low_resolution_L3            | voice  66.6  face  27.1  late  63.7  early  45.6  mult  52.1 | 13s
+[00:58:35] poor_lighting_L1             | voice  66.6  face  43.3  late  67.5  early  64.3  mult  68.8 | 14s
+[00:58:49] poor_lighting_L2             | voice  66.6  face  34.3  late  65.7  early  56.9  mult  64.8 | 13s
+[00:59:16] poor_lighting_L3             | voice  66.6  face  26.7  late  64.4  early  54.4  mult  61.3 | 27s
+[00:59:58] video_compression_L1         | voice  66.6  face  44.0  late  67.7  early  65.9  mult  69.0 | 42s
+[01:00:31] video_compression_L2         | voice  66.6  face  41.7  late  66.9  early  64.2  mult  67.5 | 33s
+[01:01:04] video_compression_L3         | voice  66.6  face  33.7  late  65.0  early  58.3  mult  63.5 | 33s
+[01:01:18] frame_loss_L1                | voice  66.6  face  46.2  late  67.8  early  65.5  mult  69.9 | 14s
+[01:01:32] frame_loss_L2                | voice  66.6  face  44.4  late  67.5  early  64.9  mult  69.3 | 14s
+[01:01:46] frame_loss_L3                | voice  66.6  face  42.0  late  66.9  early  63.4  mult  68.6 | 14s
+[01:01:59] face_missing_L1              | voice  66.6  face  25.0  late  66.6  early  61.2  mult  58.4 | 13s
+[01:01:59] CHECK clean voice: 15 runs, max |UA - training UA| 0.000000
+[01:01:59] CHECK clean face: 15 runs, max |UA - training UA| 0.000000
+[01:01:59] CHECK clean late: 15 runs, max |UA - training UA| 0.000000
+[01:01:59] CHECK clean early: 15 runs, max |UA - training UA| 0.000000
+[01:01:59] CHECK clean mult: 15 runs, max |UA - training UA| 0.000000
+[01:02:00] UA (%) per condition, mean of 15 runs:
+model                            voice  face  late  early  mult
+modality name                                                  
+none     clean                    66.6  46.5  67.9   66.1  69.9
+video    video_pipeline_control   66.6  46.5  67.9   66.1  69.9
+         low_resolution_L1        66.6  37.8  65.4   56.1  62.3
+         low_resolution_L2        66.6  31.6  63.6   48.5  55.4
+         low_resolution_L3        66.6  27.1  63.7   45.6  52.1
+         poor_lighting_L1         66.6  43.3  67.5   64.3  68.8
+         poor_lighting_L2         66.6  34.3  65.7   56.9  64.8
+         poor_lighting_L3         66.6  26.7  64.4   54.4  61.3
+         video_compression_L1     66.6  44.0  67.7   65.9  69.0
+         video_compression_L2     66.6  41.7  66.9   64.2  67.5
+         video_compression_L3     66.6  33.7  65.0   58.3  63.5
+         frame_loss_L1            66.6  46.2  67.8   65.5  69.9
+         frame_loss_L2            66.6  44.4  67.5   64.9  69.3
+         frame_loss_L3            66.6  42.0  66.9   63.4  68.6
+         face_missing_L1          66.6  25.0  66.6   61.2  58.4
+audio    background_noise_L1      58.7  46.5  60.8   59.9  66.6
+         background_noise_L2      43.1  46.5  48.5   50.1  52.1
+         background_noise_L3      27.6  46.5  32.2   37.3  35.0
+         narrowband_codec_L1      64.6  46.5  66.2   65.7  68.6
+         narrowband_codec_L2      61.0  46.5  63.3   64.4  65.3
+         narrowband_codec_L3      54.6  46.5  57.3   60.5  61.1
+         audio_packet_loss_L1     63.5  46.5  65.3   64.8  68.9
+         audio_packet_loss_L2     57.2  46.5  59.5   61.7  65.6
+         audio_packet_loss_L3     44.7  46.5  49.0   55.4  59.8
+         voice_missing_L1         24.6  46.5  27.3   34.7  34.6
+[01:02:00] RESULT 1875 evaluations -> C:\Msc\ARP\Research project\Research project\results\degraded_eval
+finished 2026-12-09 01:02:00 (7.4 min)
