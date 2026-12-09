@@ -7,6 +7,8 @@ regenerated any time after a run:
   baseline_ua_by_session.png  unimodal baselines: UA per held-out session (mean of 3 seeds)
   baseline_confusions.png     unimodal baselines: row-normalised confusion matrices (%)
   wav2vec2_layer_weights.png  learned wav2vec 2.0 layer mix (mean over 15 fold-runs)
+  fusion_comparison.png       clean UA of voice, face, late, early and MulT fusion, and each
+                              model's paired gain over voice only (15 fold-runs)
 
 Usage:
   python scripts/plot_results.py
@@ -180,11 +182,55 @@ def layer_weights(res: Path, out: Path) -> None:
     plt.close(fig)
 
 
+FUSION = [("voice", "Voice only"), ("face", "Face only"), ("late", "Late fusion"),
+          ("early", "Early fusion"), ("mult", "MulT")]
+
+
+def fusion_comparison(res: Path, out: Path) -> None:
+    root = res / "fusion"
+    found = [(m, n) for m, n in FUSION if (root / m / "fold_metrics.csv").exists()]
+    if not any(m == "voice" for m, _ in found):
+        return
+    voice = pd.read_csv(root / "voice" / "fold_metrics.csv")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(10.5, 3.6), gridspec_kw={"width_ratios": [1.25, 1], "wspace": 0.08})
+    ys = np.arange(len(found))[::-1]
+    rng = np.random.default_rng(0)
+    for yi, (m, name) in zip(ys, found):
+        f = pd.read_csv(root / m / "fold_metrics.csv")
+        color = INK2 if m in ("voice", "face") else SERIES[0]
+        jit = rng.uniform(-0.18, 0.18, len(f))
+        a.scatter(f["ua"] * 100, yi + jit, s=14, color=color, alpha=0.35, lw=0)
+        mean = f["ua"].mean() * 100
+        a.scatter([mean], [yi], s=70, color=color, zorder=3, edgecolor="white", lw=1)
+        a.annotate(f"{mean:.1f}", (mean, yi), xytext=(0, 9), textcoords="offset points", ha="center",
+                   color=INK, fontsize=9)
+        if m in ("voice", "face"):          # reference rows; face only (-20 points) would squash the scale
+            if m == "voice":
+                b.annotate("reference", (0, yi), xytext=(6, 0), textcoords="offset points", va="center",
+                           color=INK2, fontsize=9)
+            continue
+        d = f.merge(voice, on=["seed", "test_session"], suffixes=("", "_v"))
+        diff = (d["ua"] - d["ua_v"]) * 100
+        b.scatter(diff, yi + jit, s=14, color=color, alpha=0.35, lw=0)
+        b.scatter([diff.mean()], [yi], s=70, color=color, zorder=3, edgecolor="white", lw=1)
+        b.annotate(f"{diff.mean():+.1f} ({int((diff > 0).sum())}/{len(diff)} better)", (diff.mean(), yi),
+                   xytext=(0, 9), textcoords="offset points", ha="center", color=INK, fontsize=9)
+    a.set(yticks=ys, yticklabels=[n for _, n in found], xlabel="UA (%)", ylim=(-0.6, len(found) - 0.4),
+          title="Clean test UA (dots: 5 sessions x 3 seeds; large dot: mean)")
+    b.axvline(0, color=AXIS, lw=1)
+    b.set(yticks=ys, yticklabels=[], xlabel="UA difference from voice only (points)", ylim=a.get_ylim(),
+          title="Gain of each fusion over voice only (same seed and fold)")
+    for ax in (a, b):
+        ax.grid(axis="y", visible=False)
+    fig.savefig(out / "fusion_comparison.png")
+    plt.close(fig)
+
+
 def main() -> None:
     res = load_paths()["results_dir"]
     out = res / "figures"
     out.mkdir(parents=True, exist_ok=True)
-    for fn in (fer_curves, fer_confusion, ua_by_session, confusions, layer_weights):
+    for fn in (fer_curves, fer_confusion, ua_by_session, confusions, layer_weights, fusion_comparison):
         fn(res, out)
     print("figures:", sorted(p.name for p in out.glob("*.png")))
 

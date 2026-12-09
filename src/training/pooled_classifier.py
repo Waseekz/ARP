@@ -122,4 +122,10 @@ def train_eval_fold(x_train: np.ndarray, y_train: np.ndarray, x_test: np.ndarray
         "history": history,
         "n_train": int(len(idx_tr)),
         "n_val": int(len(idx_val)),
+        # for saving the fold model and for late fusion (added 2026-12-09; results unchanged)
+        "state_dict": {k: v.cpu() for k, v in best_state.items()},
+        "norm_mu": mu,
+        "norm_sd": sd,
+        "val_probs": predict(xv),
+        "val_rows": idx_val,
     }

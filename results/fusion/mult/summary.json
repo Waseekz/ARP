@@ -1,0 +1,87 @@
+{
+  "model": "mult",
+  "description": "MulT: cross-modal transformer, audio tokens (wav2vec 2.0 layers 6-8, 4-frame average) <-> face frames (FER ResNet-50), masked mean pooling",
+  "protocol": "IEMOCAP 4-class (exc->hap), 5-fold LOSO; validation = 2 held-out training speakers",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "n_utterances": 5531,
+  "val_test_ua_gap": 0.016824223253533166,
+  "fold_mean": {
+    "wa": 0.6888806188255105,
+    "ua": 0.6991956023461506,
+    "macro_f1": 0.6871972232866698,
+    "weighted_f1": 0.6853933649003012
+  },
+  "fold_std": {
+    "wa": 0.025004975493228693,
+    "ua": 0.031606864327488875,
+    "macro_f1": 0.02526664107217199,
+    "weighted_f1": 0.028386947362414545
+  },
+  "seed_std_of_fold_mean": {
+    "wa": 0.006714099104304826,
+    "ua": 0.007601014399412059,
+    "macro_f1": 0.009096259040268714,
+    "weighted_f1": 0.00796573549129467
+  },
+  "pooled_mean_over_seeds": {
+    "wa": 0.689869221961068,
+    "ua": 0.7046895628612025,
+    "macro_f1": 0.6930491872005579,
+    "weighted_f1": 0.6885234303510153
+  },
+  "per_class_recall_pooled": {
+    "neutral": 0.606,
+    "happy": 0.665,
+    "angry": 0.7845,
+    "sad": 0.7632
+  },
+  "confusion_pooled_first_seed": {
+    "rows=true, cols=pred": [
+      "neutral",
+      "happy",
+      "angry",
+      "sad"
+    ],
+    "matrix": [
+      [
+        1084,
+        186,
+        134,
+        304
+      ],
+      [
+        251,
+        1073,
+        183,
+        129
+      ],
+      [
+        147,
+        89,
+        839,
+        28
+      ],
+      [
+        121,
+        73,
+        30,
+        860
+      ]
+    ]
+  },
+  "ua_by_speaker_gender": {
+    "F": 0.7227357253478939,
+    "M": 0.6831691930529097
+  },
+  "per_session_ua": {
+    "1": 0.7175,
+    "2": 0.7319,
+    "3": 0.6701,
+    "4": 0.6602,
+    "5": 0.7163
+  }
+}

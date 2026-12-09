@@ -58,11 +58,12 @@ models:
     num_heads: 4
     num_layers: 2
     dropout: 0.3
-    variants:
-      - "early"
-      - "late"
-      - "mult_gate"              # Cross-Modal Attention + Modality Attention Gate (clean-trained)
-      - "qa_mult"                # Quality-Aware Cross-Modal Attention (signal-quality gated + modality dropout)
+    mult_dim: 64                 # MulT attention width (original paper: 30-40 on IEMOCAP); added 2026-12-09
+    variants:                    # scripts/train_fusion.py; revised 2026-12-09, see docs/EXPERIMENT_LOG.md
+      - "early"                  # feature-level: voice layer mix + pooled face embedding -> MLP
+      - "late"                   # decision-level: weighted average of voice-only and face-only probabilities
+      - "mult"                   # MulT cross-modal transformer (Tsai et al., 2019), clean-trained
+      - "qa_mult"                # planned after the review: quality-aware attention + modality dropout (TRACE)
 
 degradation_protocol:
   # Applied ONLY at test time (Table 3.7). Implemented in src/degradation/ (protocol.py reads

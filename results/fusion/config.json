@@ -1,0 +1,70 @@
+{
+  "started": "2026-12-09 00:25:19",
+  "command": "python scripts/train_fusion.py --models voice face late early mult",
+  "git_commit": "dcaba77 (+uncommitted changes)",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.4",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "settings": {
+    "models": {
+      "voice": "voice only: frozen wav2vec 2.0, 13 layers mean+std pooled, layer-weighted MLP",
+      "face": "face only: FER2013 ResNet-50 frame embeddings, mean+std pooled, MLP",
+      "late": "late fusion: voice-weighted average of voice and face probabilities (weight tuned on validation speakers per fold); voice alone when no face was seen",
+      "early": "early fusion: voice layer mix + pooled face embedding + face-seen flag, one MLP",
+      "mult": "MulT: cross-modal transformer, audio tokens (wav2vec 2.0 layers 6-8, 4-frame average) <-> face frames (FER ResNet-50), masked mean pooling"
+    },
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "test_sessions": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "protocol": "5-fold LOSO; validation = 2 held-out training speakers (1 F, 1 M); early stopping on validation UA; class-weighted CE; normalisation from training rows",
+    "pooled_train_config": {
+      "hidden_dim": 256,
+      "dropout": 0.3,
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "batch_size": 64,
+      "max_epochs": 100,
+      "patience": 12,
+      "val_fraction": 0.1
+    },
+    "early_fit": {
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "batch_size": 64,
+      "max_epochs": 100,
+      "patience": 12,
+      "grad_clip": null
+    },
+    "mult_fit": {
+      "lr": 0.0005,
+      "weight_decay": 0.01,
+      "batch_size": 32,
+      "max_epochs": 60,
+      "patience": 10,
+      "grad_clip": 1.0
+    },
+    "mult_model": {
+      "dim": 64,
+      "heads": 4,
+      "layers": 2,
+      "dropout": 0.3,
+      "hidden_dim": 256
+    },
+    "audio_tokens_per_s": 12.5,
+    "late_weight_grid": "0, 0.05, ..., 1 (voice weight)"
+  }
+}

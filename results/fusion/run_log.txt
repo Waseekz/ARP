@@ -1,0 +1,98 @@
+
+==============================================================================
+IEMOCAP 4-class face + voice fusion (clean data)
+started 2026-12-09 00:25:19 | command: python scripts/train_fusion.py --models voice face late early mult
+git commit: dcaba77 (+uncommitted changes)
+==============================================================================
+[00:25:21] 5531 utterances, leakage check passed: True | models ['voice', 'face', 'late', 'early', 'mult'] | seeds [42, 123, 2026]
+[00:25:29] inputs loaded in 8s | voice (5531, 13, 1536) | face (5531, 4096) | utterances without a face 49 | audio tokens (315523, 768) | face frames (48621, 2048)
+[00:25:37] voice | seed 42 | test Ses1 | WA 0.665 UA 0.702 F1 0.674 | val UA 0.696 | best epoch 11 of 24 | 8s
+[00:25:39] face  | seed 42 | test Ses1 | WA 0.547 UA 0.527 F1 0.523 | val UA 0.524 | best epoch 9 of 22 | 3s
+[00:25:40] late  | seed 42 | test Ses1 | WA 0.688 UA 0.714 F1 0.697 | val UA 0.722 | best epoch -1 of 0 | voice weight 0.60 | 0s
+[00:25:43] early | seed 42 | test Ses1 | WA 0.683 UA 0.707 F1 0.689 | val UA 0.691 | best epoch 6 of 19 | 4s
+[00:26:29] mult  | seed 42 | test Ses1 | WA 0.700 UA 0.730 F1 0.712 | val UA 0.727 | best epoch 1 of 12 | 45s
+[00:26:33] voice | seed 42 | test Ses2 | WA 0.701 UA 0.714 F1 0.720 | val UA 0.686 | best epoch 17 of 30 | 5s
+[00:26:36] face  | seed 42 | test Ses2 | WA 0.501 UA 0.470 F1 0.471 | val UA 0.475 | best epoch 6 of 19 | 2s
+[00:26:36] late  | seed 42 | test Ses2 | WA 0.720 UA 0.725 F1 0.732 | val UA 0.697 | best epoch -1 of 0 | voice weight 0.60 | 0s
+[00:26:40] early | seed 42 | test Ses2 | WA 0.695 UA 0.683 F1 0.700 | val UA 0.642 | best epoch 9 of 22 | 4s
+[00:27:28] mult  | seed 42 | test Ses2 | WA 0.708 UA 0.736 F1 0.715 | val UA 0.694 | best epoch 2 of 13 | 48s
+[00:27:33] voice | seed 42 | test Ses3 | WA 0.645 UA 0.647 F1 0.647 | val UA 0.689 | best epoch 23 of 36 | 5s
+[00:27:35] face  | seed 42 | test Ses3 | WA 0.448 UA 0.464 F1 0.446 | val UA 0.475 | best epoch 4 of 17 | 2s
+[00:27:35] late  | seed 42 | test Ses3 | WA 0.656 UA 0.660 F1 0.659 | val UA 0.702 | best epoch -1 of 0 | voice weight 0.60 | 0s
+[00:27:38] early | seed 42 | test Ses3 | WA 0.617 UA 0.626 F1 0.619 | val UA 0.680 | best epoch 4 of 17 | 3s
+[00:28:23] mult  | seed 42 | test Ses3 | WA 0.674 UA 0.672 F1 0.676 | val UA 0.731 | best epoch 1 of 12 | 44s
+[00:28:26] voice | seed 42 | test Ses4 | WA 0.642 UA 0.643 F1 0.627 | val UA 0.700 | best epoch 8 of 21 | 3s
+[00:28:28] face  | seed 42 | test Ses4 | WA 0.444 UA 0.419 F1 0.421 | val UA 0.466 | best epoch 4 of 17 | 2s
+[00:28:28] late  | seed 42 | test Ses4 | WA 0.649 UA 0.648 F1 0.634 | val UA 0.705 | best epoch -1 of 0 | voice weight 0.80 | 0s
+[00:28:31] early | seed 42 | test Ses4 | WA 0.592 UA 0.569 F1 0.575 | val UA 0.651 | best epoch 6 of 19 | 3s
+[00:29:23] mult  | seed 42 | test Ses4 | WA 0.674 UA 0.675 F1 0.668 | val UA 0.697 | best epoch 3 of 14 | 52s
+[00:29:28] voice | seed 42 | test Ses5 | WA 0.640 UA 0.641 F1 0.640 | val UA 0.706 | best epoch 21 of 34 | 5s
+[00:29:30] face  | seed 42 | test Ses5 | WA 0.543 UA 0.492 F1 0.489 | val UA 0.466 | best epoch 1 of 14 | 2s
+[00:29:30] late  | seed 42 | test Ses5 | WA 0.640 UA 0.641 F1 0.640 | val UA 0.706 | best epoch -1 of 0 | voice weight 1.00 | 0s
+[00:29:34] early | seed 42 | test Ses5 | WA 0.690 UA 0.699 F1 0.675 | val UA 0.641 | best epoch 16 of 29 | 4s
+[00:30:13] mult  | seed 42 | test Ses5 | WA 0.726 UA 0.718 F1 0.717 | val UA 0.687 | best epoch 0 of 11 | 39s
+[00:30:16] voice | seed 123 | test Ses1 | WA 0.675 UA 0.701 F1 0.684 | val UA 0.670 | best epoch 3 of 16 | 3s
+[00:30:18] face  | seed 123 | test Ses1 | WA 0.523 UA 0.490 F1 0.490 | val UA 0.461 | best epoch 4 of 17 | 2s
+[00:30:18] late  | seed 123 | test Ses1 | WA 0.680 UA 0.703 F1 0.689 | val UA 0.677 | best epoch -1 of 0 | voice weight 0.95 | 0s
+[00:30:21] early | seed 123 | test Ses1 | WA 0.688 UA 0.701 F1 0.694 | val UA 0.663 | best epoch 6 of 19 | 3s
+[00:31:23] mult  | seed 123 | test Ses1 | WA 0.708 UA 0.714 F1 0.713 | val UA 0.704 | best epoch 6 of 17 | 62s
+[00:31:28] voice | seed 123 | test Ses2 | WA 0.674 UA 0.697 F1 0.687 | val UA 0.690 | best epoch 31 of 44 | 5s
+[00:31:30] face  | seed 123 | test Ses2 | WA 0.519 UA 0.470 F1 0.475 | val UA 0.439 | best epoch 1 of 14 | 2s
+[00:31:30] late  | seed 123 | test Ses2 | WA 0.692 UA 0.711 F1 0.703 | val UA 0.695 | best epoch -1 of 0 | voice weight 0.80 | 0s
+[00:31:35] early | seed 123 | test Ses2 | WA 0.669 UA 0.692 F1 0.666 | val UA 0.638 | best epoch 17 of 30 | 4s
+[00:32:24] mult  | seed 123 | test Ses2 | WA 0.673 UA 0.716 F1 0.675 | val UA 0.672 | best epoch 2 of 13 | 50s
+[00:32:29] voice | seed 123 | test Ses3 | WA 0.635 UA 0.634 F1 0.630 | val UA 0.726 | best epoch 18 of 31 | 4s
+[00:32:31] face  | seed 123 | test Ses3 | WA 0.455 UA 0.464 F1 0.457 | val UA 0.483 | best epoch 3 of 16 | 2s
+[00:32:31] late  | seed 123 | test Ses3 | WA 0.668 UA 0.668 F1 0.666 | val UA 0.739 | best epoch -1 of 0 | voice weight 0.60 | 0s
+[00:32:36] early | seed 123 | test Ses3 | WA 0.626 UA 0.625 F1 0.632 | val UA 0.686 | best epoch 18 of 31 | 5s
+[00:33:31] mult  | seed 123 | test Ses3 | WA 0.671 UA 0.669 F1 0.672 | val UA 0.759 | best epoch 3 of 14 | 55s
+[00:33:35] voice | seed 123 | test Ses4 | WA 0.614 UA 0.594 F1 0.597 | val UA 0.677 | best epoch 18 of 31 | 5s
+[00:33:38] face  | seed 123 | test Ses4 | WA 0.436 UA 0.410 F1 0.404 | val UA 0.521 | best epoch 4 of 17 | 2s
+[00:33:38] late  | seed 123 | test Ses4 | WA 0.630 UA 0.596 F1 0.603 | val UA 0.699 | best epoch -1 of 0 | voice weight 0.50 | 0s
+[00:33:43] early | seed 123 | test Ses4 | WA 0.653 UA 0.617 F1 0.630 | val UA 0.709 | best epoch 16 of 29 | 5s
+[00:34:42] mult  | seed 123 | test Ses4 | WA 0.658 UA 0.634 F1 0.640 | val UA 0.731 | best epoch 4 of 15 | 60s
+[00:34:46] voice | seed 123 | test Ses5 | WA 0.641 UA 0.653 F1 0.641 | val UA 0.693 | best epoch 9 of 22 | 3s
+[00:34:47] face  | seed 123 | test Ses5 | WA 0.505 UA 0.455 F1 0.460 | val UA 0.463 | best epoch 5 of 18 | 2s
+[00:34:48] late  | seed 123 | test Ses5 | WA 0.672 UA 0.674 F1 0.669 | val UA 0.706 | best epoch -1 of 0 | voice weight 0.65 | 0s
+[00:34:50] early | seed 123 | test Ses5 | WA 0.692 UA 0.701 F1 0.685 | val UA 0.645 | best epoch 3 of 16 | 3s
+[00:35:34] mult  | seed 123 | test Ses5 | WA 0.723 UA 0.723 F1 0.712 | val UA 0.699 | best epoch 1 of 12 | 43s
+[00:35:37] voice | seed 2026 | test Ses1 | WA 0.643 UA 0.684 F1 0.655 | val UA 0.686 | best epoch 10 of 23 | 3s
+[00:35:39] face  | seed 2026 | test Ses1 | WA 0.526 UA 0.516 F1 0.507 | val UA 0.505 | best epoch 4 of 17 | 2s
+[00:35:39] late  | seed 2026 | test Ses1 | WA 0.684 UA 0.718 F1 0.694 | val UA 0.715 | best epoch -1 of 0 | voice weight 0.55 | 0s
+[00:35:42] early | seed 2026 | test Ses1 | WA 0.656 UA 0.695 F1 0.664 | val UA 0.693 | best epoch 3 of 16 | 3s
+[00:36:34] mult  | seed 2026 | test Ses1 | WA 0.663 UA 0.708 F1 0.670 | val UA 0.714 | best epoch 3 of 14 | 53s
+[00:36:37] voice | seed 2026 | test Ses2 | WA 0.693 UA 0.719 F1 0.708 | val UA 0.696 | best epoch 4 of 17 | 3s
+[00:36:39] face  | seed 2026 | test Ses2 | WA 0.494 UA 0.499 F1 0.485 | val UA 0.592 | best epoch 2 of 15 | 2s
+[00:36:39] late  | seed 2026 | test Ses2 | WA 0.690 UA 0.720 F1 0.701 | val UA 0.760 | best epoch -1 of 0 | voice weight 0.50 | 0s
+[00:36:45] early | seed 2026 | test Ses2 | WA 0.622 UA 0.674 F1 0.631 | val UA 0.746 | best epoch 15 of 28 | 5s
+[00:37:34] mult  | seed 2026 | test Ses2 | WA 0.690 UA 0.743 F1 0.694 | val UA 0.765 | best epoch 2 of 13 | 50s
+[00:37:39] voice | seed 2026 | test Ses3 | WA 0.645 UA 0.649 F1 0.641 | val UA 0.711 | best epoch 19 of 32 | 5s
+[00:37:41] face  | seed 2026 | test Ses3 | WA 0.454 UA 0.473 F1 0.443 | val UA 0.480 | best epoch 4 of 17 | 2s
+[00:37:41] late  | seed 2026 | test Ses3 | WA 0.659 UA 0.665 F1 0.655 | val UA 0.728 | best epoch -1 of 0 | voice weight 0.65 | 0s
+[00:37:44] early | seed 2026 | test Ses3 | WA 0.628 UA 0.636 F1 0.629 | val UA 0.669 | best epoch 2 of 15 | 3s
+[00:38:34] mult  | seed 2026 | test Ses3 | WA 0.660 UA 0.670 F1 0.661 | val UA 0.733 | best epoch 3 of 14 | 50s
+[00:38:38] voice | seed 2026 | test Ses4 | WA 0.675 UA 0.673 F1 0.667 | val UA 0.654 | best epoch 9 of 22 | 4s
+[00:38:40] face  | seed 2026 | test Ses4 | WA 0.392 UA 0.379 F1 0.381 | val UA 0.489 | best epoch 0 of 13 | 2s
+[00:38:40] late  | seed 2026 | test Ses4 | WA 0.674 UA 0.663 F1 0.663 | val UA 0.681 | best epoch -1 of 0 | voice weight 0.50 | 0s
+[00:38:44] early | seed 2026 | test Ses4 | WA 0.625 UA 0.592 F1 0.602 | val UA 0.658 | best epoch 11 of 24 | 4s
+[00:39:35] mult  | seed 2026 | test Ses4 | WA 0.676 UA 0.671 F1 0.666 | val UA 0.697 | best epoch 3 of 14 | 52s
+[00:39:40] voice | seed 2026 | test Ses5 | WA 0.646 UA 0.642 F1 0.643 | val UA 0.677 | best epoch 19 of 32 | 5s
+[00:39:42] face  | seed 2026 | test Ses5 | WA 0.500 UA 0.455 F1 0.452 | val UA 0.535 | best epoch 9 of 22 | 2s
+[00:39:43] late  | seed 2026 | test Ses5 | WA 0.697 UA 0.683 F1 0.689 | val UA 0.701 | best epoch -1 of 0 | voice weight 0.55 | 0s
+[00:39:46] early | seed 2026 | test Ses5 | WA 0.719 UA 0.698 F1 0.709 | val UA 0.722 | best epoch 6 of 19 | 3s
+[00:41:47] mult  | seed 2026 | test Ses5 | WA 0.730 UA 0.709 F1 0.716 | val UA 0.730 | best epoch 0 of 11 | 121s
+[00:41:48] RESULT voice: WA 0.656+/-0.024  UA 0.666+/-0.035  macro-F1 0.657+/-0.033
+[00:41:48] CHECK voice vs voice_baseline/wav2vec2: 15 fold runs matched, max |UA difference| 0.000000
+[00:41:48] RESULT face: WA 0.486+/-0.045  UA 0.465+/-0.039  macro-F1 0.460+/-0.038
+[00:41:48] CHECK face vs face_baseline/face_resnet50: 15 fold runs matched, max |UA difference| 0.000000
+[00:41:48] RESULT late: WA 0.673+/-0.024  UA 0.679+/-0.036  macro-F1 0.673+/-0.033
+[00:41:49] RESULT early: WA 0.657+/-0.037  UA 0.661+/-0.046  macro-F1 0.653+/-0.040
+[00:41:49] RESULT mult: WA 0.689+/-0.025  UA 0.699+/-0.032  macro-F1 0.687+/-0.025
+[00:41:50] comparison (fold-mean UA; paired difference vs voice only over the same seed x fold runs):
+model     ua  ua_std     wa  macro_f1  pooled_ua  recall_neutral  recall_happy  recall_angry  recall_sad  val_test_ua_gap  ua_minus_voice fold_runs_better_than_voice
+voice 0.6662  0.0354 0.6556    0.6573     0.6720          0.6073        0.5691        0.7818      0.7297           0.0243          0.0000                        0/15
+ face 0.4655  0.0395 0.4859    0.4602     0.4714          0.4778        0.6198        0.4176      0.3702           0.0262         -0.2008                        0/15
+ late 0.6792  0.0363 0.6733    0.6728     0.6860          0.6356        0.6096        0.7797      0.7189           0.0295          0.0130                       13/15
+early 0.6610  0.0457 0.6568    0.6534     0.6659          0.5896        0.6703        0.7295      0.6740           0.0146         -0.0052                        7/15
+ mult 0.6992  0.0316 0.6889    0.6872     0.7047          0.6060        0.6650        0.7845      0.7632           0.0168          0.0330                       14/15
+finished 2026-12-09 00:41:50 (16.5 min)

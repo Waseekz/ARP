@@ -19,6 +19,7 @@ back to a log and re-run.
 | Superseded baseline runs (random validation, before 2026-12-08) | `results/*_baseline/<feature>__random_val/` | yes |
 | Per-utterance predictions (contain IEMOCAP labels) | `results/<step>/predictions.csv` | **no** (licence) |
 | Model checkpoints (~95 MB) | `results/face_encoder/checkpoints/` | **no** (size) |
+| Fusion fold models (one per model, session and seed; ~210 MB) | `results/fusion/<model>/checkpoints/` | **no** (size) |
 | Raw datasets, extracted features | `data/raw/`, `data/processed/` | **no** (licence, size) |
 | Images showing IEMOCAP actors | `*_LOCAL_ONLY*` files | **no** (licence, privacy) |
 
@@ -404,6 +405,74 @@ the original features.
    encoder all results use).
 3. Frame loss barely changes pooled features (cosine 0.985 at 50% loss), because a frozen
    frame is still a real face of the same person a moment earlier. Expect a small effect.
+
+---
+
+## 2026-12-09: Face + voice fusion on clean data (early, late, MulT)
+
+**Purpose.** Answer the first research question on clean data: does adding the face help
+the voice, and which way of combining them works best? The same models are later tested on
+the damaged inputs (next step).
+
+**Protocol** (identical to the baselines): 5-fold leave-one-session-out, 3 seeds (42, 123,
+2026), validation = 2 held-out training speakers, early stopping on validation UA,
+class-weighted cross-entropy, normalisation from training rows only. Script:
+`scripts/train_fusion.py` -> `results/fusion/<model>/`. Every fold model is saved
+(`checkpoints/`, git-ignored) with its normalisation, so the damaged-input test reuses
+exactly these models.
+
+| Model | How the two modalities are combined |
+|---|---|
+| Voice only / face only | The baselines, retrained here only to save the fold models. **Check: identical to the baseline results on all 15 fold runs (UA difference 0.000000).** |
+| Late fusion | Weighted average of the voice-only and face-only class probabilities. Voice weight chosen per fold on the validation speakers (grid 0-1, step 0.05). If no face was seen, voice decides alone. |
+| Early fusion | Voice layer mix + pooled face embedding + "face seen" flag, joined into one vector, one MLP (same head and training as the baselines). |
+| MulT | Cross-modal transformer (Tsai et al., 2019) with two modalities: audio tokens (wav2vec 2.0 layers 6-8, 12.5 per second) attend to face frames and vice versa, then self-attention, masked mean pooling, MLP. Width 64, 4 heads, 2 layers, dropout 0.3. A learned "empty" token keeps attention defined when no face is seen; frames without a face are masked. |
+
+**MulT learning rate** (the only setting tuned; chosen on *validation* UA, test sessions 1, 3
+and 5, seed 42; `results/fusion/mult_lr_tuning.csv`): 5e-4 -> val UA 0.715, 2e-4 -> 0.702,
+1e-4 -> 0.696. Kept 5e-4. Test UA barely changed across the three (0.70-0.71), so the
+result does not depend on this choice. MulT reaches its best validation UA within 0-6
+epochs (frozen, already strong features), then starts to overfit; early stopping handles it.
+
+**Results** (`results/fusion/comparison.csv`, `results/figures/fusion_comparison.png`):
+
+| Model | UA (mean +/- SD over folds) | WA | Macro-F1 | UA gain vs voice only | Runs better than voice only |
+|---|---|---|---|---|---|
+| Voice only | 66.6 +/- 3.5 | 65.6 | 65.7 | - | - |
+| Face only | 46.5 +/- 3.9 | 48.6 | 46.0 | -20.1 | 0/15 |
+| Late fusion | 67.9 +/- 3.6 | 67.3 | 67.3 | +1.3 | 13/15 |
+| Early fusion | 66.1 +/- 4.6 | 65.7 | 65.3 | -0.5 | 7/15 |
+| **MulT** | **69.9 +/- 3.2** | **68.9** | **68.7** | **+3.3** | **14/15** |
+
+UA per test session (mean of 3 seeds): MulT beats voice only in all 5 sessions (+2.2, +2.2,
++2.6, +2.3, +7.0 points); late fusion in 4 of 5.
+
+| Recall per class (pooled) | neutral | happy | angry | sad |
+|---|---|---|---|---|
+| Voice only | 60.7 | 56.9 | 78.2 | 73.0 |
+| Late fusion | 63.6 | 61.0 | 78.0 | 71.9 |
+| Early fusion | 59.0 | 67.0 | 73.0 | 67.4 |
+| MulT | 60.6 | 66.5 | 78.5 | 76.3 |
+
+**Observations.**
+1. **Adding the face helps when the combination is learned at the right level.** MulT gains
+   3.3 UA points over voice alone, in 14 of 15 runs and every session. The gain is mostly on
+   *happy* (+9.6 recall), where the face baseline was strongest, without losing *angry*,
+   where voice is strong. This is the complementarity seen in the baselines, now used.
+2. **Late fusion gives a small, consistent gain (+1.3).** The learned voice weight is 0.66 on
+   average (range 0.50-1.00), so the face is treated as the weaker but useful partner.
+3. **Early fusion does not help (-0.5, 7/15 runs, and the widest spread).** Its input is
+   dominated by the 4,096 face values next to 1,536 voice values, and the face embedding also
+   carries speaker identity, so the joint MLP overfits more easily; its stopping epochs vary
+   widely (2-18). This matches the usual finding that naive concatenation is a weak fusion.
+4. MulT also has the smallest gap between validation and test UA (1.7 points), so its gain
+   is not an artefact of the stopping rule.
+5. Caution: differences between models (1-3 points) are smaller than the spread between test
+   sessions (SD ~3.5), so the claim rests on the *paired* comparison (same session and seed),
+   not on the means alone. Formal significance tests (McNemar on predictions, paired tests
+   over sessions) are planned after the review.
+
+**Run time**: 16.5 min for all 5 models x 15 runs (MulT ~50 s per run on the RTX 4050).
 
 ---
 

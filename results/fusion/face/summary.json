@@ -1,0 +1,87 @@
+{
+  "model": "face",
+  "description": "face only: FER2013 ResNet-50 frame embeddings, mean+std pooled, MLP",
+  "protocol": "IEMOCAP 4-class (exc->hap), 5-fold LOSO; validation = 2 held-out training speakers",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "n_utterances": 5531,
+  "val_test_ua_gap": 0.026245098791845056,
+  "fold_mean": {
+    "wa": 0.48587095255467794,
+    "ua": 0.46545253243908496,
+    "macro_f1": 0.4602123611763634,
+    "weighted_f1": 0.4830358852086876
+  },
+  "fold_std": {
+    "wa": 0.045061508891570304,
+    "ua": 0.03946234073987194,
+    "macro_f1": 0.038067812578318254,
+    "weighted_f1": 0.042909822233521286
+  },
+  "seed_std_of_fold_mean": {
+    "wa": 0.01207627725378883,
+    "ua": 0.008563406105328401,
+    "macro_f1": 0.00862257579709188,
+    "weighted_f1": 0.011621459552057517
+  },
+  "pooled_mean_over_seeds": {
+    "wa": 0.4867112637859338,
+    "ua": 0.47135967406544926,
+    "macro_f1": 0.47230082806501894,
+    "weighted_f1": 0.4884219384887001
+  },
+  "per_class_recall_pooled": {
+    "neutral": 0.4778,
+    "happy": 0.6198,
+    "angry": 0.4176,
+    "sad": 0.3702
+  },
+  "confusion_pooled_first_seed": {
+    "rows=true, cols=pred": [
+      "neutral",
+      "happy",
+      "angry",
+      "sad"
+    ],
+    "matrix": [
+      [
+        831,
+        199,
+        376,
+        302
+      ],
+      [
+        221,
+        1040,
+        227,
+        148
+      ],
+      [
+        327,
+        181,
+        490,
+        105
+      ],
+      [
+        378,
+        128,
+        184,
+        394
+      ]
+    ]
+  },
+  "ua_by_speaker_gender": {
+    "F": 0.5056815056058993,
+    "M": 0.4315855162084235
+  },
+  "per_session_ua": {
+    "1": 0.511,
+    "2": 0.4796,
+    "3": 0.4669,
+    "4": 0.4028,
+    "5": 0.4669
+  }
+}

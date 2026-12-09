@@ -1,0 +1,88 @@
+{
+  "model": "late",
+  "description": "late fusion: voice-weighted average of voice and face probabilities (weight tuned on validation speakers per fold); voice alone when no face was seen",
+  "protocol": "IEMOCAP 4-class (exc->hap), 5-fold LOSO; validation = 2 held-out training speakers",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "n_utterances": 5531,
+  "val_test_ua_gap": 0.02953994073314614,
+  "fold_mean": {
+    "wa": 0.6733367928668703,
+    "ua": 0.6792402373404315,
+    "macro_f1": 0.6727948569221102,
+    "weighted_f1": 0.6694112786925248
+  },
+  "fold_std": {
+    "wa": 0.023691834940588758,
+    "ua": 0.03625065133587953,
+    "macro_f1": 0.032579959991222054,
+    "weighted_f1": 0.027884956333278813
+  },
+  "seed_std_of_fold_mean": {
+    "wa": 0.006630043448621968,
+    "ua": 0.009824818107509964,
+    "macro_f1": 0.007255444241839693,
+    "weighted_f1": 0.007075169287303942
+  },
+  "pooled_mean_over_seeds": {
+    "wa": 0.6729946362924125,
+    "ua": 0.6859717782030689,
+    "macro_f1": 0.6782058094194817,
+    "weighted_f1": 0.6721178411822688
+  },
+  "per_class_recall_pooled": {
+    "neutral": 0.6356,
+    "happy": 0.6096,
+    "angry": 0.7797,
+    "sad": 0.7189
+  },
+  "confusion_pooled_first_seed": {
+    "rows=true, cols=pred": [
+      "neutral",
+      "happy",
+      "angry",
+      "sad"
+    ],
+    "matrix": [
+      [
+        1110,
+        219,
+        109,
+        270
+      ],
+      [
+        332,
+        971,
+        182,
+        151
+      ],
+      [
+        127,
+        97,
+        854,
+        25
+      ],
+      [
+        200,
+        87,
+        31,
+        766
+      ]
+    ]
+  },
+  "ua_by_speaker_gender": {
+    "F": 0.7008234163862226,
+    "M": 0.6671629817485054
+  },
+  "per_session_ua": {
+    "1": 0.7115,
+    "2": 0.7189,
+    "3": 0.6641,
+    "4": 0.6356,
+    "5": 0.6661
+  },
+  "voice_weight_mean": 0.6566666666666666
+}
