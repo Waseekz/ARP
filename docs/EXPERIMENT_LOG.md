@@ -553,6 +553,18 @@ are within the spread between sessions and need the planned significance tests.
 
 ---
 
+## 2026-12-09: Results overview notebook for the review
+
+`notebooks/01_results_overview.ipynb` collects every result so far (data and protocol,
+encoders, baselines and the validation-protocol change, degradation protocol and its
+measured effect, clean fusion, robustness, findings and next steps), with the figures.
+It is built and run by `scripts/build_results_notebook.py`, which reads only the aggregate
+files committed in `results/`. **No dataset, per-utterance labels or images of IEMOCAP actors
+are shown**; the build refuses to save the notebook if any IEMOCAP utterance or dialog id
+appears in it. Rebuild after any new result: `python scripts/build_results_notebook.py`.
+
+---
+
 ## Open issues and limitations (to discuss)
 
 - Speaker identity in face embeddings (see face-only baseline). Option: normalise each

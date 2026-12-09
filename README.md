@@ -28,6 +28,7 @@ src/
   degradation/  Telehealth degradations: audio.py, video.py, protocol.py (levels from config)
   evaluation/   WA, UA, macro-F1, run summaries (statistical tests to come)
 scripts/        One runnable script per pipeline step (see below)
+notebooks/      01_results_overview.ipynb: every result so far in one place (aggregates only)
 tests/          Unit and leakage-integrity tests
 results/        One folder per step: run_log.txt, config.json, training_history.csv,
                 metrics (summary.json / fold_metrics.csv / test_metrics.json)
@@ -50,6 +51,7 @@ results/        One folder per step: run_log.txt, config.json, training_history.
 | 12. How much each condition changes the inputs | `python scripts/summarise_degraded_features.py` | `results/degraded_features/feature_change_vs_clean.csv` |
 | 13. Face + voice fusion on clean data: voice, face, late, early, MulT (~17 min) | `python scripts/train_fusion.py --models late early mult` | `results/fusion/` |
 | 14. Test every saved model on every degradation (~8 min) | `python scripts/evaluate_degraded.py` | `results/degraded_eval/` |
+| 15. Results overview notebook (reads results/ only; seconds) | `python scripts/build_results_notebook.py` | `notebooks/01_results_overview.ipynb` |
 
 ### Results so far (IEMOCAP 4-class, 5-fold leave-one-session-out, 3 seeds)
 Validation for early stopping uses two held-out training speakers (one female, one male), so
